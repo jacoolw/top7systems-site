@@ -248,3 +248,7 @@ body:lang(zh-Hant) .eyebrow { letter-spacing: 0.08em; text-transform: none; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 }
+
+/* The App Store button, shown once the app is live. */
+.btn-store { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--robin); color: #fff; border: 1.5px solid var(--robin); }
+.btn-store:hover { background: #C9561F; border-color: #C9561F; }
