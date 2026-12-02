@@ -3,20 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Just So: Print Photos to Size. Exactly the size you ask for | Top 7 Systems</title>
-    <meta name="description" content="Just So is an app for Android that prints photos at exactly the size you ask for, in inches, centimetres or millimetres. Many photos on one sheet, posters across ordinary paper, and a printer check that corrects for the few per cent most printers shrink a page. No subscription, no adverts, no account.">
-    <meta name="keywords" content="print photos to size android, print photo exact size, print photo in inches or centimetres, wallet size photo print, passport size photo print, poster from ordinary paper, print photo actual size, photo printing app no subscription">
+    <title>Just So: Print Photos to Size on iPhone, iPad and Android | Top 7 Systems</title>
+    <meta name="description" content="Just So is an app for iPhone, iPad and Android that prints photos at exactly the size you ask for, in inches, centimetres or millimetres. Many photos on one sheet, posters across ordinary paper, and a printer check that corrects for the small amount most printers shrink a page. No subscription, no adverts, no account.">
+    <meta name="keywords" content="print photos to size iphone, print photos to size ipad, print photos to size android, print photo exact size, print photo in inches or centimetres, wallet size photo print, passport size photo print, poster from ordinary paper, print photo actual size, photo printing app no subscription">
     <link rel="canonical" href="https://top7systems.net/justso/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://top7systems.net/justso/">
-    <meta property="og:title" content="Just So: Print Photos to Size">
-    <meta property="og:description" content="Photos printed at exactly the size you ask for. Many photos on one sheet, posters across ordinary paper, and a printer check. No subscription, no adverts, no account.">
+    <meta property="og:title" content="Just So: Print Photos to Size on iPhone, iPad and Android">
+    <meta property="og:description" content="Photos printed at exactly the size you ask for, on iPhone, iPad and Android. Many photos on one sheet, posters across ordinary paper, and a printer check. No subscription, no adverts, no account.">
     <meta property="og:image" content="https://top7systems.net/justso/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Just So: Print Photos to Size">
-    <meta name="twitter:description" content="Photos printed at exactly the size you ask for. No subscription, no adverts, no account.">
+    <meta name="twitter:title" content="Just So: Print Photos to Size on iPhone, iPad and Android">
+    <meta name="twitter:description" content="Photos printed at exactly the size you ask for, on iPhone, iPad and Android. No subscription, no adverts, no account.">
     <meta name="twitter:image" content="https://top7systems.net/justso/og-image.jpg">
     <meta name="theme-color" content="#F1ECE1">
+    <script>
+        // Android visitors see Google Play first and the Android screenshots; everyone else sees the App Store
+        // first and the iPhone screenshots. The markup holds the iPhone set, so without script that is what shows.
+        // This sits above the font stylesheet so it runs at once, and fetches only the hero screenshot this
+        // visitor will see (the hero <img> has no src in the markup; a <noscript> copy covers no script).
+        (function () {
+            var android = /Android/i.test(navigator.userAgent || '');
+            if (android) { document.documentElement.classList.add('ua-android'); }
+            var saved = null;
+            try { saved = sessionStorage.getItem('justso-shots'); } catch (e) {}
+            var platform = saved === 'ios' || saved === 'android' ? saved : (android ? 'android' : 'ios');
+            window.justsoShots = {
+                platform: platform,
+                // Points one screenshot at the iPhone (640 x 1391) or Android (640 x 1138) set.
+                set: function (img, platform) {
+                    if (!img.dataset.altIos) { img.dataset.altIos = img.alt; }
+                    var ios = platform === 'ios';
+                    var src = (ios ? 'shots/ios/' : 'shots/') + img.dataset.shot + '.jpg';
+                    img.alt = ios ? img.dataset.altIos : img.dataset.altAndroid;
+                    if (img.getAttribute('src') === src) { return; }
+                    img.width = 640;
+                    img.height = ios ? 1391 : 1138;
+                    img.src = src;
+                }
+            };
+            var hero = document.createElement('link');
+            hero.rel = 'preload';
+            hero.as = 'image';
+            hero.href = (platform === 'ios' ? 'shots/ios/' : 'shots/') + 'size.jpg';
+            document.head.appendChild(hero);
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,12 +66,31 @@
       "applicationCategory": "MultimediaApplication",
       "url": "https://top7systems.net/justso/",
       "image": "https://top7systems.net/justso/icon.png",
-      "description": "An app for Android that prints photos at exactly the size you ask for, in inches, centimetres or millimetres. Many photos on one sheet, posters across ordinary paper, and a printer check that corrects for the few per cent most printers shrink a page. No subscription, no adverts, no account.",
+      "description": "An app for Android that prints photos at exactly the size you ask for, in inches, centimetres or millimetres. Many photos on one sheet, posters across ordinary paper, and a printer check that corrects for the small amount most printers shrink a page. No subscription, no adverts, no account.",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
       "publisher": {"@type": "Organization", "name": "Top 7 Systems", "url": "https://top7systems.net/"},
       "author": {"@type": "Organization", "name": "Top 7 Systems", "url": "https://top7systems.net/"}
     }
     </script>
+    <!-- When Just So is live on the App Store, uncomment this block, put the real App Store link in downloadUrl and match "name" to the App Store listing.
+    <script type="application/ld+json">
+    {
+      "downloadUrl": "https://apps.apple.com/app/idAPP_STORE_ID",
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Just So: Print Photos to Size",
+      "alternateName": "Just So",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "MultimediaApplication",
+      "url": "https://top7systems.net/justso/",
+      "image": "https://top7systems.net/justso/icon.png",
+      "description": "An app for iPhone and iPad that prints photos at exactly the size you ask for, in inches, centimetres or millimetres. Many photos on one sheet, posters across ordinary paper, and a printer check that corrects for the small amount most printers shrink a page. No subscription, no adverts, no account.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "publisher": {"@type": "Organization", "name": "Top 7 Systems", "url": "https://top7systems.net/"},
+      "author": {"@type": "Organization", "name": "Top 7 Systems", "url": "https://top7systems.net/"}
+    }
+    </script>
+    -->
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -73,7 +124,11 @@
         .soon { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; background: var(--vermilion-soft); color: var(--vermilion-dark); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(217,67,43,0.4); }
         .soon .dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--vermilion); animation: pulse 2.4s ease-in-out infinite; }
         @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
-        @media (prefers-reduced-motion: reduce) { .soon .dot { animation: none; } html { scroll-behavior: auto; } }
+        @media (prefers-reduced-motion: reduce) { .soon .dot { animation: none; } html { scroll-behavior: auto; } .seg button { transition: none; } }
+
+        /* Store buttons: the App Store comes first, Google Play first on Android (class set in the head from the user agent) */
+        .ua-android .store-play { order: -1; }
+        .stores { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
 
         /* Nav */
         .nav { position: sticky; top: 0; z-index: 50; background: rgba(241,236,225,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
@@ -103,7 +158,8 @@
         /* The store screenshots already carry their own phone frame and caption, so they sit in a plain card. */
         .framed { position: relative; z-index: 1; width: 340px; max-width: 100%; border-radius: 28px; border: 1px solid var(--rule); background: var(--bone); box-shadow: var(--shadow-lg); overflow: hidden; }
         .framed img { width: 100%; }
-        @media (max-width: 900px) { .hero { padding: 48px 0 64px; } .hero-grid { grid-template-columns: 1fr; } .framed { width: 300px; } }
+        .framed img:not([src]) { display: none; } /* the hero before its script sets src; without script the <noscript> copy shows */
+        @media (max-width: 900px) { .hero { padding: 48px 0 64px; } .hero-grid { grid-template-columns: minmax(0, 1fr); } .framed { width: 300px; } }
 
         /* Trust */
         .trust { background: var(--bone-1); border-top: 1px solid rgba(30,32,36,0.06); border-bottom: 1px solid rgba(30,32,36,0.06); color: var(--ink-2); }
@@ -125,9 +181,21 @@
         .screens .eyebrow { color: #F0B4A6; }
         .screen-scroll { display: flex; gap: 22px; overflow-x: auto; padding: 8px 4px 28px; scroll-snap-type: x mandatory; -ms-overflow-style: none; scrollbar-width: none; }
         .screen-scroll::-webkit-scrollbar { display: none; }
+        .screen-scroll:focus-visible { outline: 2px solid #F0B4A6; outline-offset: 4px; border-radius: 22px; }
         .screen { flex: 0 0 auto; width: 250px; scroll-snap-align: start; }
         .screen img { width: 100%; border-radius: 22px; border: 1px solid var(--border-night); box-shadow: var(--shadow-lg); }
         .screen p { margin-top: 12px; color: var(--on-night-muted); font-size: 0.92rem; text-align: center; }
+
+        /* Platform switch: one choice swaps every screenshot on the page */
+        .screens-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: 44px; }
+        .screens-head .section-head { margin-bottom: 0; }
+        .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--border-night); background: rgba(241,236,225,0.05); }
+        .seg[hidden] { display: none; }
+        .seg button { appearance: none; border: 0; border-radius: 999px; background: transparent; color: var(--on-night-muted); font: 700 0.92rem/1 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background .15s ease, color .15s ease; }
+        .seg button:hover { color: var(--on-night); }
+        .seg button[aria-pressed="true"] { background: var(--vermilion-deep); color: var(--paper); }
+        .seg button:focus-visible { outline: 2px solid #F0B4A6; outline-offset: 2px; }
+        .seg svg { width: 16px; height: 16px; flex: none; }
 
         /* How */
         .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -195,8 +263,7 @@
                 <a href="#screens">Screens</a>
                 <a href="#price">Price</a>
                 <a href="/justso/support">Support</a>
-                <!-- When Just So is live on Google Play, change this label to "Get the app". -->
-                <a href="https://play.google.com/store/apps/details?id=net.top7systems.justso" class="btn btn--vermilion" target="_blank" rel="noopener">Get the app</a>
+                <a href="#get" class="btn btn--vermilion">Get the app</a>
             </div>
         </div>
     </nav>
@@ -204,17 +271,21 @@
     <header class="hero">
         <div class="container hero-grid">
             <div>
-                <span class="eyebrow">Just So for Android</span>
+                <span class="eyebrow">Just So for iPhone, iPad and Android</span>
                 <h1>Photos printed at <em>exactly</em> the size you ask for.</h1>
                 <p class="lead">Choose a photo and say how big it should be, in inches, centimetres or millimetres. Just So prints it at that size, and corrects for your printer so the ruler agrees.</p>
                 <div class="hero-ctas">
-                    <a href="https://play.google.com/store/apps/details?id=net.top7systems.justso" class="btn btn--vermilion" target="_blank" rel="noopener">Get it on Google Play</a>
+                    <!-- Not live on the App Store yet. When it is, replace the "soon" note below with the App Store button:
+                         <a href="https://apps.apple.com/app/idAPP_STORE_ID" class="btn btn--vermilion" target="_blank" rel="noopener">Download on the App Store</a> -->
+                    <span class="soon"><span class="dot"></span>Coming soon to the App Store</span>
+                    <a href="https://play.google.com/store/apps/details?id=net.top7systems.justso" class="btn btn--vermilion store-play" target="_blank" rel="noopener">Get it on Google Play</a>
                     <a href="#how" class="btn btn--ghost">How it works</a>
                 </div>
                 <p class="hero-note"><b>Free to use.</b> One photo per sheet is free for good, at any size. A single one-time purchase unlocks many photos per sheet and bigger posters. No subscription, no adverts, no account.</p>
             </div>
             <div class="hero-visual">
-                <div class="framed"><img src="shots/size.jpg" alt="Just So showing one photo set to 7 by 5 inches on a Letter sheet, rated Crisp at 400 pixels per inch" width="640" height="1138"></div>
+                <div class="framed"><img id="hero-shot" data-shot="size" alt="Just So on iPhone, showing one photo set to 7 by 5 inches on a Letter sheet, rated Crisp at 400 pixels per inch" data-alt-android="Just So on Android, showing one photo set to 7 by 5 inches on a Letter sheet, rated Crisp at 400 pixels per inch" width="640" height="1391"><noscript><img src="shots/ios/size.jpg" alt="Just So on iPhone, showing one photo set to 7 by 5 inches on a Letter sheet, rated Crisp at 400 pixels per inch" width="640" height="1391"></noscript></div>
+                <script>if (window.justsoShots) { justsoShots.set(document.getElementById('hero-shot'), justsoShots.platform); }</script>
             </div>
         </div>
     </header>
@@ -223,7 +294,7 @@
         <div class="container trust-inner">
             <span>Inches, centimetres or millimetres</span>
             <span>Corrects for your printer</span>
-            <span>Photos stay on your phone</span>
+            <span>Your photos are never sent to us</span>
             <span>No subscription, no adverts</span>
         </div>
     </div>
@@ -254,18 +325,30 @@
 
     <section class="section screens" id="screens">
         <div class="container">
-            <div class="section-head">
-                <span class="eyebrow">Screens</span>
-                <h2>See the sheet before it prints.</h2>
-                <p class="lead">Each photo shows its size on the page, with a plain-words sharpness rating, Crisp, Good or Soft, and its pixels per inch. Light and dark themes.</p>
+            <div class="screens-head">
+                <div class="section-head">
+                    <span class="eyebrow">Screens</span>
+                    <h2>See the sheet before it prints.</h2>
+                    <p class="lead">Each photo shows its size on the page, with a plain-words sharpness rating, Crisp, Good or Soft, and its pixels per inch. Light and dark themes.</p>
+                </div>
+                <div class="seg" role="group" aria-label="Show screenshots from" hidden>
+                    <button type="button" data-platform="ios" aria-pressed="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                        iPhone
+                    </button>
+                    <button type="button" data-platform="android" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.27-.86-.31-.16-.69-.04-.86.27l-1.87 3.23C14.83 8.35 13.02 8 11.99 8c-1.02 0-2.84.35-4.45.94L5.67 5.71c-.16-.31-.54-.43-.86-.27-.31.16-.43.55-.27.86l1.84 3.18C2.92 11.07 1 14.12 1 17.5h22c0-3.38-1.92-6.43-5.4-8.02zM7 15.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm10 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>
+                        Android
+                    </button>
+                </div>
             </div>
-            <div class="screen-scroll" aria-label="Screenshots">
-                <figure class="screen"><img src="shots/size.jpg" alt="One photo set to 7 by 5 inches on a Letter sheet" width="640" height="1138" loading="lazy"><p>Say the size, get that size</p></figure>
-                <figure class="screen"><img src="shots/mix.jpg" alt="Several photos on one sheet, each at its own size, two cut round" width="640" height="1138" loading="lazy"><p>Many photos, each at its own size</p></figure>
-                <figure class="screen"><img src="shots/fill.jpg" alt="Six wallet-size copies of one photo filling a Letter sheet" width="640" height="1138" loading="lazy"><p>Copies that fill the sheet</p></figure>
-                <figure class="screen"><img src="shots/poster.jpg" alt="A kookaburra poster across four A4 sheets, two across and two down, rated Crisp" width="640" height="1138" loading="lazy"><p>A poster across ordinary sheets</p></figure>
-                <figure class="screen"><img src="shots/check.jpg" alt="The Check your printer screen, with paper sizes and the check page" width="640" height="1138" loading="lazy"><p>The printer check</p></figure>
-                <figure class="screen"><img src="shots/home.jpg" alt="The Just So home screen with Print to size, Make a poster and Check your printer" width="640" height="1138" loading="lazy"><p>Print to size, or make a poster</p></figure>
+            <div class="screen-scroll" role="region" tabindex="0" aria-label="Screenshots of Just So on iPhone">
+                <figure class="screen"><img data-shot="size" src="shots/ios/size.jpg" alt="One photo set to 7 by 5 inches on a Letter sheet, rated Crisp at 400 pixels per inch" data-alt-android="One photo set to 7 by 5 inches on a Letter sheet" width="640" height="1391" loading="lazy"><p>Say the size, get that size</p></figure>
+                <figure class="screen"><img data-shot="mix" src="shots/ios/mix.jpg" alt="Three photos on one Letter sheet, each at its own size, with two round copies of one of them" data-alt-android="Several photos on one sheet, each at its own size, two cut round" width="640" height="1391" loading="lazy"><p>Many photos, each at its own size</p></figure>
+                <figure class="screen"><img data-shot="fill" src="shots/ios/fill.jpg" alt="Six wallet-size copies of one photo, 2&frac12; by 3&frac12; inches each, on a Letter sheet, rated Crisp at 800 pixels per inch" data-alt-android="Six wallet-size copies of one photo on a Letter sheet" width="640" height="1391" loading="lazy"><p>Copies that fill the sheet</p></figure>
+                <figure class="screen"><img data-shot="poster" src="shots/ios/poster.jpg" alt="A kookaburra poster 37.8 by 47.3 centimetres across four A4 sheets, two across and two down, rated Crisp at 110 pixels per inch" data-alt-android="A kookaburra poster across four A4 sheets, two across and two down, rated Crisp" width="640" height="1391" loading="lazy"><p>A poster across ordinary sheets</p></figure>
+                <figure class="screen"><img data-shot="check" src="shots/ios/check.jpg" alt="The Check your printer screen, with the paper sizes and a preview of the check page" data-alt-android="The Check your printer screen, with paper sizes and the check page" width="640" height="1391" loading="lazy"><p>The printer check</p></figure>
+                <figure class="screen"><img data-shot="home" src="shots/ios/home.jpg" alt="The Just So home screen with Print to size, Make a poster and Check your printer" data-alt-android="The Just So home screen with Print to size, Make a poster and Check your printer" width="640" height="1391" loading="lazy"><p>Print to size, or make a poster</p></figure>
             </div>
         </div>
     </section>
@@ -277,25 +360,26 @@
                 <h2>Four steps to a print that measures right.</h2>
             </div>
             <div class="steps">
-                <div class="step"><div class="num">01</div><h3>Choose a photo</h3><p>Pick it with Android's own photo picker. Just So needs no photo or storage permission.</p></div>
+                <div class="step"><div class="num">01</div><h3>Choose a photo</h3><p>Pick it with the photo picker built into iPhone, iPad or Android. Just So needs no permission to see your photos or files.</p></div>
                 <div class="step"><div class="num">02</div><h3>Say the size</h3><p>Inches, centimetres or millimetres, or a ready-made size. The sharpness rating says whether the photo is Crisp, Good or Soft at that size.</p></div>
-                <div class="step"><div class="num">03</div><h3>Check the printer, once</h3><p>Print the check page, measure its two lines with a ruler and type what you read. From then on, everything for that paper is drawn to cancel the error.</p></div>
-                <div class="step"><div class="num">04</div><h3>Print, save or share</h3><p>Print through Android's own print dialog, save or share a PDF, or save the sheets as pictures for a photo lab or kiosk.</p></div>
+                <div class="step"><div class="num">03</div><h3>Check the printer, once</h3><p>Print the check page, measure its two lines with a ruler and type what you read. From then on, everything you print on that paper with that printer is drawn to cancel the error.</p></div>
+                <div class="step"><div class="num">04</div><h3>Print, save or share</h3><p>Print through your device's own print window, save or share a true-size PDF, or turn the sheets into pictures for a photo lab or kiosk.</p></div>
             </div>
         </div>
     </section>
 
     <section class="section" style="padding-top:0">
         <div class="container split">
-            <div class="framed"><img src="shots/check.jpg" alt="The Check your printer screen, with paper sizes and the check page" width="640" height="1138" loading="lazy"></div>
+            <div class="framed"><img data-shot="check" src="shots/ios/check.jpg" alt="The Check your printer screen on iPhone, with the paper sizes and a preview of the check page" data-alt-android="The Check your printer screen on Android, with paper sizes and the check page" width="640" height="1391" loading="lazy"></div>
             <div>
                 <span class="eyebrow">Printer check</span>
                 <h2>Most printers shrink the page a little. Just So corrects for it.</h2>
-                <p class="lead">Most printers quietly shrink a page by a few per cent, which is why a print can come out slightly small. The printer check measures the error once, and from then on Just So cancels it.</p>
+                <p class="lead">Most printers quietly shrink a page a little, by up to a few per cent, which is why a print can come out slightly small. The printer check measures the error once, and from then on Just So cancels it.</p>
                 <ul class="checks">
                     <li>A check page with two measured lines</li>
                     <li>Measure them with a ruler and type the readings</li>
-                    <li>From then on, everything for that paper is drawn to cancel the error</li>
+                    <li>From then on, everything you print on that paper with that printer is drawn to cancel the error</li>
+                    <li>Each paper size keeps one check, tied to the printer it was measured on. If Just So sees that a print using the correction went to a different printer, it tells you, so you can check that printer too</li>
                     <li>Included in the free version</li>
                 </ul>
             </div>
@@ -304,14 +388,14 @@
 
     <section class="section" style="padding-top:0">
         <div class="container split reverse">
-            <div class="framed"><img src="shots/fill.jpg" alt="Six wallet-size copies filling a Letter sheet, with the Print and share buttons below" width="640" height="1138" loading="lazy"></div>
+            <div class="framed"><img data-shot="fill" src="shots/ios/fill.jpg" alt="Six wallet-size copies of one photo on a Letter sheet on iPhone, with the Add, share and Print buttons below" data-alt-android="Six wallet-size copies of one photo on a Letter sheet on Android, with the Add, share and Print buttons below" width="640" height="1391" loading="lazy"></div>
             <div>
                 <span class="eyebrow">Print, save or share</span>
                 <h2>Your printer, a PDF, or the photo lab.</h2>
-                <p class="lead">Just So prints through Android's own print dialog, so it works with any printer Android can use. The same sheets can also be saved as files and printed somewhere else.</p>
+                <p class="lead">Just So prints through your device's own print window: to AirPrint printers on iPhone and iPad, and to any printer Android can use on Android. The same sheets can also be saved as files and printed somewhere else.</p>
                 <ul class="checks">
                     <li>Save or share a PDF with true page sizes, to print at 100% or "actual size"</li>
-                    <li>Save sheets as 300 ppi JPEG pictures for photo labs and kiosks</li>
+                    <li>With the full version, turn each sheet into a 300 ppi JPEG picture for photo labs and kiosks</li>
                     <li>Letter, A4, A5, A6, Legal, A3 and Tabloid paper, and 4 &times; 6, 5 &times; 7 and 8 &times; 10 photo paper</li>
                     <li>Light and dark themes</li>
                 </ul>
@@ -324,7 +408,7 @@
             <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
                 <span class="eyebrow" style="justify-content:center">Honest pricing</span>
                 <h2>Free to use. One purchase, no subscription.</h2>
-                <p class="lead" style="margin:0 auto">No subscription, no adverts, no account. One photo per sheet is free for good, at any size and with unlimited prints. A single one-time purchase through Google Play unlocks the rest.</p>
+                <p class="lead" style="margin:0 auto">No subscription, no adverts, no account. One photo per sheet is free for good, at any size and with unlimited prints. A single one-time purchase in the app unlocks the rest, through the App Store on iPhone and iPad or Google Play on Android.</p>
             </div>
             <div class="plans">
                 <div class="plan">
@@ -335,18 +419,18 @@
                         <li>One photo per sheet, at any size</li>
                         <li>Posters up to four sheets</li>
                         <li>The printer check</li>
-                        <li>Saving and sharing PDFs</li>
+                        <li>Saving and sharing true-size PDFs, within the same limits</li>
                     </ul>
                 </div>
                 <div class="plan plan--full">
                     <div class="eyebrow">Full version</div>
                     <div class="price">One-time</div>
-                    <div class="sub">A single one-time purchase through Google Play</div>
+                    <div class="sub">A single one-time purchase, through the App Store or Google Play</div>
                     <ul>
                         <li>Many photos and copies per sheet</li>
-                        <li>Posters of any size</li>
+                        <li>Posters larger than four sheets</li>
                         <li>Sheets saved as pictures for photo labs and kiosks</li>
-                        <li>Restorable from Settings with the same Google account</li>
+                        <li>Restorable from Just So's Settings, with the same Apple Account on iPhone and iPad or the same Google account on Android</li>
                     </ul>
                 </div>
             </div>
@@ -360,12 +444,15 @@
                 <h2>Good to know</h2>
             </div>
             <div class="faq">
-                <details><summary>Why did my print come out slightly small?</summary><p>Most printers quietly shrink a page by a few per cent. Run the printer check: Just So prints a page with two measured lines, you measure them with a ruler and type the readings, and from then on everything for that paper is drawn to cancel the error. The <a href="/justso/support">support page</a> has more.</p></details>
-                <details><summary>Which printers does it work with?</summary><p>Any printer Android can use, through Android's own print dialog. You can also save or share a PDF with true page sizes and print it from a computer at 100% or "actual size".</p></details>
-                <details><summary>Can I print at a photo lab or kiosk?</summary><p>Yes. With the full version, Just So saves each sheet as a 300 ppi JPEG picture that a photo lab or kiosk can print.</p></details>
-                <details><summary>Does it need an account or access to my photos?</summary><p>No. There is no account, and photos are chosen with Android's own photo picker, so the app needs no photo or storage permission. Your photos never leave the phone unless you print, save or share them. See the <a href="/justso/privacy">privacy policy</a>.</p></details>
-                <details><summary>Which phones does it run on?</summary><p>Android 9 and later.</p></details>
-                <details><summary>Is the full version a subscription?</summary><p>No. It is a single one-time purchase through Google Play. To restore it, open Settings, tap "I already paid" and use the same Google account.</p></details>
+                <details><summary>Why did my print come out slightly small?</summary><p>Most printers quietly shrink a page a little, by up to a few per cent. Run the printer check: Just So prints a page with two measured lines, you measure them with a ruler and type the readings, and from then on everything you print on that paper with that printer is drawn to cancel the error. The <a href="/justso/support">support page</a> has more.</p></details>
+                <details><summary>Which printers does it work with?</summary><p>Just So prints through your device's own print window: on iPhone and iPad that means AirPrint printers, and on Android any printer Android can use. A printer check belongs to the printer it was measured on, and each paper size keeps one check, so run it again when you change printers. You can also save or share a PDF with true page sizes and print it from a computer at 100% or "actual size".</p></details>
+                <details><summary>Can I print at a photo lab or kiosk?</summary><p>Yes. With the full version, Just So turns each sheet into a 300 ppi JPEG picture that a photo lab or kiosk can print. On iPhone and iPad the pictures open in the share sheet, ready for Photos, Files, AirDrop or Mail. On Android 10 and later they are saved to Pictures, in a Just So folder, and on Android 9 they open in the share sheet.</p></details>
+                <details><summary>Does it need an account or access to my photos?</summary><p>No. There is no account, and photos are chosen with the photo picker built into iPhone, iPad and Android, so the app needs no permission to see your photos or files. Just So itself never sends your photos anywhere: they stay on your device unless you print, save or share them. On iPhone and iPad, the copies Just So keeps are also included in your own device backups, such as iCloud Backup, like other app data. If you choose to save pictures to Photos, iOS may first ask whether Just So can add to your photos. See the <a href="/justso/privacy">privacy policy</a>.</p></details>
+                <!-- Not on the App Store yet. On launch day, replace "iPhone and iPad with iOS 17 or later, coming soon to the App Store. Android 9 and later, on Google Play now." below with:
+                     iPhone and iPad with iOS 17 or later, on the App Store. Android 9 and later, on Google Play. -->
+                <details><summary>Which devices does it run on?</summary><p>iPhone and iPad with iOS 17 or later, coming soon to the App Store. Android 9 and later, on Google Play now.</p></details>
+                <details><summary>Is the full version a subscription?</summary><p>No. It is a single one-time purchase in the app, through the App Store or Google Play. To restore it, open Settings in Just So. On iPhone and iPad, tap "Restore purchase" and use the same Apple Account. On Android, tap "I already paid" and use the same Google account.</p></details>
+                <details><summary>Does my purchase carry over between iPhone and Android?</summary><p>No. A purchase belongs to the store it was made in. Bought on the App Store, it unlocks Just So on iPhone and iPad, and restores on any iPhone or iPad with the same Apple Account. Bought on Google Play, it unlocks Just So on Android with the same Google account.</p></details>
             </div>
         </div>
     </section>
@@ -373,8 +460,15 @@
     <section class="section cta" id="get">
         <div class="container">
             <h2>Print the next one at the right size.</h2>
-            <p class="lead">Just So is on Google Play, for Android 9 and later. Free for one photo per sheet, with a single one-time purchase for the rest.</p>
-            <a href="https://play.google.com/store/apps/details?id=net.top7systems.justso" class="btn btn--vermilion" target="_blank" rel="noopener">Get it on Google Play</a>
+            <!-- Not on the App Store yet. On launch day, replace the first sentence of the paragraph below with:
+                 Just So is on the App Store for iPhone and iPad with iOS 17 or later, and on Google Play for Android 9 and later. -->
+            <p class="lead">Just So is on Google Play for Android 9 and later, and coming soon to the App Store for iPhone and iPad with iOS 17 or later. Free for one photo per sheet, with a single one-time purchase for the rest.</p>
+            <div class="stores">
+                <!-- Not live on the App Store yet. When it is, replace the "soon" note below with the App Store button:
+                     <a href="https://apps.apple.com/app/idAPP_STORE_ID" class="btn btn--vermilion" target="_blank" rel="noopener">Download on the App Store</a> -->
+                <span class="soon"><span class="dot"></span>Coming soon to the App Store</span>
+                <a href="https://play.google.com/store/apps/details?id=net.top7systems.justso" class="btn btn--vermilion store-play" target="_blank" rel="noopener">Get it on Google Play</a>
+            </div>
             <nav class="doclinks" aria-label="Just So documents">
                 <a href="/justso/support">Support</a>
                 <a href="/justso/privacy">Privacy policy</a>
@@ -385,9 +479,79 @@
 
     <footer>
         <div class="container footer-inner">
-            <p>&copy; 2026 Top 7 Systems. Android and Google Play are trademarks of Google LLC.</p>
+            <p>&copy; 2026 Top 7 Systems. Apple, iPhone and iPad are trademarks of Apple Inc. Android and Google Play are trademarks of Google LLC.</p>
             <a href="mailto:support@top7systems.net">support@top7systems.net</a>
         </div>
     </footer>
+
+    <script>
+        // The iPhone | Android switch: one choice swaps every screenshot on the page at once.
+        (function () {
+            var shots = window.justsoShots;
+            var seg = document.querySelector('.seg');
+            if (!shots || !seg) { return; }
+            var buttons = seg.querySelectorAll('[data-platform]');
+            var imgs = document.querySelectorAll('img[data-shot]');
+            var strip = document.querySelector('.screen-scroll');
+            var names = { ios: 'iPhone', android: 'Android' };
+            var current = shots.platform;
+            var token = 0;
+
+            function press(platform) {
+                buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.platform === platform)); });
+                strip.setAttribute('aria-label', 'Screenshots of Just So on ' + names[platform]);
+            }
+            function apply(platform) {
+                imgs.forEach(function (img) { shots.set(img, platform); });
+            }
+            function load(src) {
+                return new Promise(function (done) {
+                    var im = new Image();
+                    im.onload = im.onerror = function () { done(); };
+                    im.src = src;
+                });
+            }
+
+            press(current);
+            if (current !== 'ios') { apply(current); }
+            seg.hidden = false;
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var platform = btn.dataset.platform;
+                    if (platform === current) { return; }
+                    current = platform;
+                    press(platform);
+                    try { sessionStorage.setItem('justso-shots', platform); } catch (e) {}
+                    // Load the new set first so every image changes together, without showing a half-loaded one.
+                    var mine = ++token;
+                    var seen = {};
+                    var waits = [];
+                    imgs.forEach(function (img) {
+                        var src = (platform === 'ios' ? 'shots/ios/' : 'shots/') + img.dataset.shot + '.jpg';
+                        if (!seen[src]) { seen[src] = true; waits.push(load(src)); }
+                    });
+                    var slow = new Promise(function (done) { setTimeout(done, 2500); });
+                    Promise.race([Promise.all(waits), slow]).then(function () {
+                        if (mine !== token) { return; }
+                        // The hero image above changes height; keep the switch where it is on screen.
+                        var body = document.body;
+                        var before = seg.getBoundingClientRect().top;
+                        body.style.overflowAnchor = 'none';
+                        apply(platform);
+                        var shift = seg.getBoundingClientRect().top - before;
+                        if (shift) {
+                            // At once, not smoothly: the page's smooth scrolling would make the switch jump and slide back.
+                            var root = document.documentElement;
+                            root.style.scrollBehavior = 'auto';
+                            window.scrollBy(0, shift);
+                            root.style.scrollBehavior = '';
+                        }
+                        requestAnimationFrame(function () { body.style.overflowAnchor = ''; });
+                    });
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

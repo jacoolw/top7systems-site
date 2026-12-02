@@ -4,12 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Just So: Support | Top 7 Systems</title>
-    <meta name="description" content="Support for Just So, the app for Android that prints photos to size: prints that come out slightly small, the printer check, fit to page and scaling, printing a saved PDF at 100%, the edge margin, restoring a purchase and joining a poster.">
+    <meta name="description" content="Support for Just So, the app for iPhone, iPad and Android that prints photos to size: prints that come out slightly small, the printer check, printing from iPhone and iPad, fit to page and scaling, true-size PDFs, pictures for photo labs, the edge margin, restoring a purchase and joining a poster.">
     <link rel="canonical" href="https://top7systems.net/justso/support">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
+    <style>
+        .faq-item p + p, .faq-item p + ul, .faq-item ul + p { margin-top: 10px; }
+        .faq-item ul { margin-bottom: 0; }
+        .faq-item ul li:last-child { margin-bottom: 0; }
+    </style>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -34,7 +39,14 @@
 
             <section>
                 <h2>Get in touch</h2>
-                <p>Email <a href="mailto:support@top7systems.net">support@top7systems.net</a>. Tell us your phone model and Android version, your printer and paper size, what you expected and what came out instead. For a print that is the wrong size, the two readings from the printer check answer most questions in one go.</p>
+                <p>Email <a href="mailto:support@top7systems.net">support@top7systems.net</a>. Tell us your phone or tablet model and its iOS, iPadOS or Android version, the Just So version (shown at the bottom of Settings in the app), your printer and paper size, what you expected and what came out instead. For a print that is the wrong size, the two readings from the printer check, A to B and C to D, answer most questions in one go.</p>
+            </section>
+
+            <section>
+                <h2>Which devices</h2>
+                <!-- Not on the App Store yet. On launch day, replace "The iPhone and iPad app is coming soon to the App Store." below with:
+                     The iPhone and iPad app is on the <a href="https://apps.apple.com/app/idAPP_STORE_ID" target="_blank" rel="noopener">App Store</a>. -->
+                <p>Just So runs on iPhone with iOS 17 or later, on iPad with iPadOS 17 or later, and on Android 9 or later. The Android app is on <a href="https://play.google.com/store/apps/details?id=net.top7systems.justso" target="_blank" rel="noopener">Google Play</a>. The iPhone and iPad app is coming soon to the App Store.</p>
             </section>
 
             <section>
@@ -42,33 +54,72 @@
 
                 <div class="faq-item">
                     <h3>My print came out small</h3>
-                    <p>Most printers quietly shrink a page to fit inside their margins, often by several per cent. On the inkjet we tested, an unchecked 10 by 15 cm photo came out about 9.4 by 14.2 cm. The printer check is there to fix it. Open <strong>Check your printer</strong> from the home screen, choose your paper and print the check page. It has two measured lines. Measure them with a ruler, type the readings into Just So and save. From then on, everything for that paper is drawn to cancel the error. The check is kept for each paper size, so do it once for each paper you print on. It belongs to the printer you measured, so run it again if you change printers. If the second check page is still a little out, type the new readings in as well, and Just So refines the correction.</p>
+                    <p>Most printers quietly shrink a page a little, without saying so, by up to a few per cent. On one inkjet we tested, an unchecked 10 by 15 cm photo printed from an Android phone came out about 9.4 by 14.2 cm. From an iPhone, the same printer came within about 1 per cent. The printer check is there to fix it. Open <strong>Check your printer</strong> from the home screen, choose your paper and print the check page. It has two measured lines, A to B and C to D. Measure them with a ruler, type the readings into Just So and save. From then on, everything you print on that paper with that printer is drawn to cancel the error. PDFs and pictures made in Just So stay at true size, because they may be printed anywhere. The check is kept for each paper size, so do it once for each paper you print on. It belongs to the printer you measured, so run it again if you change printers. If the second check page is still a little out, type the new readings in as well, and Just So refines the correction.</p>
                 </div>
 
                 <div class="faq-item">
-                    <h3>My printer's own app has "Fit to page" or a scaling setting</h3>
-                    <p>Some printers' own apps and print services add a setting such as Fit to page, Scale to fit or a scaling percentage. Where you can, turn it off or set it to 100%, so the printer changes the page as little as possible. Then run the printer check with the settings you will use for your photos. The check measures whatever the printer still does to a page, so keep those settings the same afterwards, and run the check again if you change them.</p>
+                    <h3>Printing from an iPhone or iPad</h3>
+                    <p>Just So prints through Apple's own print window, so it works with printers that support AirPrint. It chooses the printer's paper that matches your sheet, and it sets which way the paper goes, so the print window does not offer that choice. Before you tap Print, check that the paper in the print window is the paper loaded in the printer. If the paper list offers a borderless version, do not choose it, because borderless printing enlarges the page. If you choose a different paper, Just So lays the job out again for that paper, using that paper's printer check if it has one. If the print window shows a scale, leave it at 100%.</p>
+                    <p>If your printer does not work with AirPrint, save a true-size PDF from Just So (see below) and print it from the printer maker's app or a computer at 100% or Actual size.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Just So says the job went to a different printer</h3>
+                    <p>The printer check measures one printer. Just So keeps the correction for each paper size together with the printer its check page went to. If a print that uses the correction then goes to another printer, Just So says "That went to a different printer from the one you checked, so its size may be slightly off." Each printer has its own error, so run the check on the new printer with that paper. Each paper size keeps one correction, so the new check replaces the first printer's correction for that paper. Check the first printer again when you go back to it.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>My printer has "Fit to page" or a scaling setting</h3>
+                    <p>Some printers offer a setting such as Fit to page, Scale to fit or a scaling percentage, in the printer's own settings or, on Android, in the printer's print service. The printer check measures whatever the printer does to a page, scaling included, so you can leave the setting as it is. What matters is that it stays the same. Run the check with the settings you will use for your photos, keep them that way, and run the check again if you change them. On iPhone and iPad, if Apple's print window shows a scale, leave it at 100%.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>My black ink is empty or not working</h3>
-                    <p>Turn on <strong>Print in colour</strong> under the Print the check page button, or <strong>Marks in colour</strong> in Settings. The check page, trim marks and labels are then drawn in red, which needs colour ink only. Some printers refuse to print at all while a failed cartridge is installed. On many two-cartridge printers, taking the failed one out lets the printer carry on with the other.</p>
+                    <p>Turn on <strong>Print in colour</strong>, under the Print the check page button or in Settings under Printing. Older versions of the Android app call the Settings switch <strong>Marks in colour</strong>. The check page, trim marks and labels are then drawn in red, which needs colour ink only. Some printers refuse to print at all while a failed cartridge is installed. On many two-cartridge printers, taking the failed one out lets the printer carry on with the other.</p>
                 </div>
 
                 <div class="faq-item">
-                    <h3>Printing a saved PDF from a computer</h3>
-                    <p>Save the PDF from inside Just So: tap the share button beside Print, then <strong>Save as PDF</strong>. The Save as PDF choice inside Android's own print window is drawn with your printer's correction once you have run the check, so it is not true size.</p>
+                    <h3>Saving a true-size PDF, and printing it from a computer</h3>
+                    <p>Make the PDF from inside Just So. Tap the round share button beside Print, then:</p>
+                    <ul>
+                        <li>On iPhone and iPad, tap <strong>PDF at true size</strong>. Apple's share sheet opens, so you can save the PDF to Files, mail it, send it with AirDrop or open it in another app.</li>
+                        <li>On Android, tap <strong>Save as PDF</strong> and choose where to save it, or <strong>Share the PDF</strong> to send it to another app or an email.</li>
+                    </ul>
+                    <p>Do not make the PDF from the print window itself. That means the Save as PDF choice in Android's print window, and any Share or Save to Files option in Apple's print window. Once you have run the printer check, a PDF made there is drawn with your printer's correction, so it is not true size. On Android, Just So tells you when this happens. On iPhone and iPad there is no such warning, so use Just So's own share button.</p>
                     <p>A PDF saved from Just So has true page sizes. When you print it from a computer, choose <strong>100%</strong> or <strong>Actual size</strong> in the print window, not Fit, Fit to page or Shrink to fit, and choose the same paper size the sheet was made for.</p>
                 </div>
 
                 <div class="faq-item">
+                    <h3>Where do pictures for a photo lab go?</h3>
+                    <p>With the full version, Just So can make each sheet into a JPEG picture at true size and 300 pixels per inch, for photo labs and kiosks. Tap the round share button beside Print, then:</p>
+                    <ul>
+                        <li>On iPhone and iPad, tap <strong>Pictures for a photo lab</strong>. Apple's share sheet opens with the pictures. Save them to Photos from there, or to Files, or mail them or send them with AirDrop. The first time you save to Photos, your iPhone or iPad may ask whether Just So can add to your photos. That lets it add pictures, not look through your library. If you said no, you can change it in the Settings app, under Privacy &amp; Security, then Photos.</li>
+                        <li>On Android, tap <strong>Save as pictures</strong>. On Android 10 and later they are saved to Pictures, in the Just So folder. On Android 9, Android's share sheet opens so you can choose where they go.</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
                     <h3>Why is there a margin at the edge of the paper?</h3>
-                    <p>Most printers cannot print right to the edge of the paper. The margin keeps your photos clear of that strip, so nothing is cut off. To choose a narrower or wider margin, tap the paper name at the top of the sheet and look for <strong>Margin at the paper's edge</strong>.</p>
+                    <p>Most printers cannot print right to the edge of the paper. The margin keeps your photos clear of that strip. To choose a narrower or wider margin, tap the paper name at the top of the sheet or poster and look for <strong>Margin at the paper's edge</strong>. On iPhone and iPad, the print window also tells Just So how far the chosen printer can reach, and Just So moves photos in from that strip when that needs no extra sheet and turns no photo. If the edge of a photo is cut off, choose a wider margin.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>I removed a photo by mistake</h3>
+                    <p>On iPhone and iPad, a notice at the top of the screen says Photo removed or All photos removed, with <strong>Undo</strong>. Tap Undo while the notice is showing to bring the photos back as they were. With VoiceOver or Switch Control on, the notice stays for 30 seconds. On Android there is no undo, so add the photo again.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>I already paid, but the full version is locked</h3>
-                    <p>Open Settings and tap <strong>I already paid</strong> while the phone is signed in to Google Play with the same Google account that made the purchase. If Just So says it could not reach Google Play, check the connection and try again in a moment.</p>
+                    <p>A purchase belongs to the store it was made in. One made on the App Store unlocks Just So on any iPhone or iPad with the same Apple Account. One made on Google Play unlocks it on Android with the same Google account. A purchase in one store does not unlock the app from the other. To bring a purchase back, open Settings from Just So's home screen, then:</p>
+                    <ul>
+                        <li>On iPhone and iPad, tap <strong>Restore purchase</strong>, under Full version. Your iPhone or iPad may ask you to sign in to the Apple Account that made the purchase. If Just So says the restore could not be completed, check the connection and try again.</li>
+                        <li>On Android, tap <strong>I already paid</strong> while the device is signed in to Google Play with the same Google account that made the purchase. If Just So says it could not reach Google Play, check the connection and try again in a moment.</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h3>My purchase is waiting</h3>
+                    <p>On iPhone and iPad, if purchases on your Apple Account need a parent's or guardian's approval (Ask to Buy), Just So says the purchase is waiting for approval. It unlocks as soon as the purchase is approved. On Android, some payment methods take a while to go through. Just So says so, and unlocks as soon as Google Play confirms the payment.</p>
                 </div>
 
                 <div class="faq-item">
@@ -84,15 +135,15 @@
 
             <section>
                 <h2>Privacy and terms</h2>
-                <p>The <a href="/justso/privacy">privacy policy</a> and <a href="/justso/terms">terms of use</a> are short, because Just So collects nothing.</p>
+                <p>The <a href="/justso/privacy">privacy policy</a> and <a href="/justso/terms">terms of use</a> explain the details. In short, Just So collects nothing.</p>
             </section>
         </article>
     </main>
 
     <footer>
         <div class="container">
-            <div class="footer-inner">
-                <p>&copy; 2026 Top 7 Systems</p>
+            <div class="footer-inner" style="column-gap: 24px">
+                <p>&copy; 2026 Top 7 Systems. Apple, iPhone and iPad are trademarks of Apple Inc. Android and Google Play are trademarks of Google LLC.</p>
                 <a href="mailto:support@top7systems.net">support@top7systems.net</a>
             </div>
         </div>
