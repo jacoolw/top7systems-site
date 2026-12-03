@@ -442,7 +442,7 @@
             "@type": "SoftwareApplication",
             "name": "Just So: Print Photos to Size",
             "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "Android",
+            "operatingSystem": "iOS, Android",
             "description": "Prints photos at exactly the size you ask for, in inches, centimetres or millimetres: one photo, many on a sheet, or a poster across ordinary paper, with a printer check that corrects for the few per cent most printers shrink a page. No subscription, no adverts, no account.",
             "offers": {
               "@type": "Offer",
@@ -456,7 +456,10 @@
             },
             "url": "https://top7systems.net/justso/",
             "image": "https://top7systems.net/justso/icon.png",
-            "downloadUrl": "https://play.google.com/store/apps/details?id=net.top7systems.justso"
+            "downloadUrl": [
+              "https://apps.apple.com/app/id6841783019",
+              "https://play.google.com/store/apps/details?id=net.top7systems.justso"
+            ]
           }
         }
       ]
@@ -464,14 +467,6 @@
   ]
 }
     </script>
-    <!-- Just So for iOS, at release: in ItemList entry 16 above (Just So), set "operatingSystem" to "iOS, Android" and
-         replace its "downloadUrl" with these two links, like FootInch, with APP_STORE_ID replaced by the real id.
-         "numberOfItems" stays 16.
-            "downloadUrl": [
-              "https://apps.apple.com/app/idAPP_STORE_ID",
-              "https://play.google.com/store/apps/details?id=net.top7systems.justso"
-            ]
-    -->
 </head>
 <body>
     <header class="site-header">
@@ -499,7 +494,7 @@
                 <p class="hero-sub">Lightweight apps that do <span class="hl">exactly</span> what they say.</p>
                 <!-- Counts are hard-coded: update them when an app is added or removed. -->
                 <div class="stats" aria-label="What we make">
-                    <div class="stat stat--blue"><b>11</b><span class="label">Apps on iPhone &amp; iPad</span></div>
+                    <div class="stat stat--blue"><b>12</b><span class="label">Apps on iPhone &amp; iPad</span></div>
                     <div class="stat"><b>11</b><span class="label">Apps on Android</span></div>
                     <div class="stat stat--sky"><b>01</b><span class="label">Tool in the browser</span></div>
                 </div>
@@ -530,7 +525,7 @@
             <div class="section-head">
                 <!-- The script sets this number from the shown grid, leaving out SOON cards. The 11 here is only for
                      browsers without JavaScript: the iOS cards not tagged SOON. Update it with the hero counts. -->
-                <h2>Apps<span class="count" id="apps-count">11</span></h2>
+                <h2>Apps<span class="count" id="apps-count">12</span></h2>
                 <div class="seg" role="group" aria-label="Platform">
                     <button type="button" data-platform="ios" aria-pressed="true">
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -568,18 +563,12 @@
                 <article class="card">
                     <div class="card-top">
                         <div class="icon"><img src="/justso/icon.png" alt="Just So icon" loading="lazy"></div>
-                        <div class="tags"><span class="tag tag--num">SOON</span><span class="tag">iOS</span></div>
+                        <div class="tags"><span class="tag tag--num">NEW</span><span class="tag">iOS</span></div>
                     </div>
                     <h3>Just So</h3>
                     <p>Photos printed at exactly the size you ask for, from your iPhone or iPad. Say how big a photo should be, in inches, centimetres or millimetres, and it prints at that size: one photo, many on a sheet, or a poster across ordinary paper, with a printer check that corrects for the few per cent most printers shrink a page. No subscription, no adverts, no account.</p>
                     <div class="card-foot">
-                        <!-- Not live on the App Store yet. When it is, replace the "Coming soon" note below with this button
-                             (APP_STORE_ID becomes the real id), change the SOON tag above to NEW, bump the hard-coded
-                             "Apps on iPhone & iPad" count in the hero and the fallback number in the "apps-count" span
-                             beside "Apps", and add iOS to Just So's structured data (see the comment after the JSON-LD in
-                             the head). The tab number the script shows follows by itself.
-                             <a href="https://apps.apple.com/app/idAPP_STORE_ID" target="_blank" rel="noopener" class="btn">App Store <span class="arrow">&nearr;</span></a> -->
-                        <span class="tag">Coming soon to the App Store</span>
+                        <a href="https://apps.apple.com/app/id6841783019" target="_blank" rel="noopener" class="btn">App Store <span class="arrow">&nearr;</span></a>
                         <nav class="raw-links" aria-label="Just So for iPhone and iPad pages">
                             <a href="/justso/">Landing page</a>
                             <a href="/justso/support">Support</a>
