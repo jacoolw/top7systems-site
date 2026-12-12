@@ -68,19 +68,19 @@
 
                 <div class="faq-item">
                     <h3>Continua funcionando com a tela desligada?</h3>
-                    <p>Sim. Enquanto o Wren transcreve, uma notificação mostra o andamento, e a transcrição continua com a tela desligada ou enquanto você usa outro app. Você pode girar o celular, sair do Wren e voltar sem perder nada. Se você interromper uma transcrição, o texto pronto até ali fica guardado, e <strong>Carry on</strong> retoma a partir dali. Se outra coisa interromper uma transcrição no meio, uma notificação avisa, e o Wren continua na próxima vez que você o abrir.</p>
+                    <p>Sim. Enquanto o Wren transcreve, uma notificação mostra o andamento, e a transcrição continua com a tela desligada ou enquanto você usa outro app. Você pode girar o celular, sair do Wren e voltar sem perder nada. Quando termina, a notificação “Transcript ready” traz <strong>Copy text</strong> e <strong>Share</strong>, para você usar o texto sem abrir o Wren. Se você interromper uma transcrição, o texto pronto até ali fica guardado, e <strong>Carry on</strong> retoma a partir dali. Se outra coisa interromper uma transcrição no meio, uma notificação avisa, e o Wren continua na próxima vez que você o abrir.</p>
                     <p>O Android 15 e as versões mais recentes permitem a um app cerca de 6 horas por dia desse tipo de trabalho. Se uma transcrição muito longa chegar a esse limite, o Wren guarda o ponto em que estava, mostra a notificação “Transcription paused” e continua quando você o abrir de novo. Se a economia de bateria do seu celular ainda assim interromper o Wren, abra as Configurações do celular, vá em Apps (ou Aplicativos), Wren, Bateria, e escolha Sem restrições. O nome exato pode mudar um pouco de um celular para outro.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Gravar com a tela desligada</h3>
                     <p>A gravação continua com a tela desligada ou em outro app, e uma notificação permite pausar ou parar. Se uma ligação ou outro app ocupar o microfone, esse trecho fica em silêncio, e a gravação volta a captar o som quando o microfone fica livre. Na versão grátis, a partir dos 12 minutos o Wren avisa que só transcreve os primeiros 15. A gravação inteira é sempre guardada.</p>
-                    <!-- PENDING-BUILD --><!-- UX_REVIEW M9: "Recording stopped" notification --><p>Se uma gravação parar sozinha, por exemplo quando o celular fica sem espaço, o Wren avisa com uma notificação, e tudo o que foi gravado até ali fica salvo.</p><!-- /PENDING-BUILD -->
+                    <p>Se uma gravação parar sozinha, por exemplo quando o celular fica sem espaço, tudo o que foi gravado até ali fica salvo. Se você estiver em outro app, uma notificação avisa, e a transcrição mostra quando e por que a gravação parou.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Standard ou Accurate?</h3>
-                    <p>O Standard é rápido e já vem com o app. O Accurate erra menos, mas é mais lento, e faz parte do Pro. É um download de 190 MB pelo Google Play, feito só quando você o escolhe em Settings; o Google Play pode perguntar antes de baixá-lo usando dados móveis. Para liberar o espaço, remova o Accurate em Settings. Suas transcrições não são afetadas.</p>
+                    <p>O Standard é rápido e já vem com o app. O Accurate erra menos, mas é mais lento, e faz parte do Pro. É um download de 190 MB pelo Google Play, feito só quando você escolhe o Accurate; o Google Play pode perguntar antes de baixá-lo usando dados móveis. Para liberar o espaço, remova o Accurate em Settings. Suas transcrições não são afetadas.</p>
                 </div>
 
                 <div class="faq-item" id="accuracy">
@@ -96,7 +96,7 @@
                         </table>
                     </div>
                     <p>Esse teste é em inglês. Os números em português estão logo abaixo, em <a href="#languages">Quais idiomas funcionam?</a></p>
-                    <p>As causas mais comuns de erro são ruído, o celular longe de quem fala, pessoas falando ao mesmo tempo, sotaques fortes e nomes ou termos técnicos. Grave perto de quem fala sempre que puder e confira nomes e números na gravação: toque numa frase e escolha <strong>Play from here</strong> para ouvi-la.</p>
+                    <p>As causas mais comuns de erro são ruído, o celular longe de quem fala, pessoas falando ao mesmo tempo, sotaques fortes e nomes ou termos técnicos. Grave perto de quem fala sempre que puder e confira nomes e números na gravação: toque numa frase e escolha <strong>Play</strong> para ouvi-la.</p>
                 </div>
 
                 <div class="faq-item" id="languages">
@@ -133,7 +133,7 @@
                 <div class="faq-item">
                     <h3>O idioma está errado</h3>
                     <p>A detecção pode errar em gravações muito curtas. Para definir o idioma de todas as novas gravações e arquivos, escolha-o em Settings, em <strong>Spoken language</strong>, o que também poupa um instante no começo. Para refazer uma transcrição nesse idioma, abra-a, toque em <strong>More options</strong> e depois em <strong>Transcribe again</strong>, desde que o áudio dela ainda esteja no celular.</p>
-                    <!-- PENDING-BUILD --><!-- UX_REVIEW M4: change the language from the transcript --><p>Para corrigir uma transcrição que saiu no idioma errado, toque em <strong>Change</strong> ao lado do idioma, embaixo do título, escolha o idioma certo, e o Wren transcreve de novo nesse idioma. Seus ajustes continuam como estão.</p><!-- /PENDING-BUILD -->
+                    <p>Para corrigir uma transcrição que saiu no idioma errado, toque em <strong>Change</strong> ao lado do idioma, embaixo do título, escolha o idioma certo e toque em <strong>Transcribe again</strong>. Seus ajustes continuam como estão. Enquanto o Wren ainda está transcrevendo, use <strong>Wrong language?</strong>, logo embaixo do título.</p>
                 </div>
 
                 <div class="faq-item">
@@ -149,36 +149,35 @@
 
                 <div class="faq-item">
                     <h3>Meu arquivo tem mais de 15 minutos</h3>
-                    <p>A versão grátis transcreve os primeiros 15 minutos de cada gravação ou arquivo e guarda o conteúdo inteiro. A transcrição então mostra <strong>First 15 minutes</strong>. Com o Pro, toque em <strong>Transcribe the rest</strong>: o Wren continua a partir do minuto 15 e acrescenta o resto depois do seu texto, sem perder as suas correções. O Pro também transcreve arquivos mais longos de uma só vez, desde o começo.</p>
+                    <p>A versão grátis transcreve os primeiros 15 minutos de cada gravação ou arquivo e guarda o conteúdo inteiro. Num arquivo de 20 minutos, a linha embaixo do título mostra então <strong>first 15 of 20 min</strong>, e o texto termina com <strong>Transcribed up to 15:00 of 20:00.</strong> Com o Pro, toque ali em <strong>Transcribe the rest</strong>: o Wren continua a partir do minuto 15 e acrescenta o resto depois do seu texto, sem perder as suas correções. O Pro também transcreve arquivos mais longos de uma só vez, desde o começo.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Ouvir o áudio</h3>
-                    <p>As gravações feitas no Wren ficam guardadas, então você pode ouvi-las pela barra de reprodução, na parte de baixo da transcrição, ou tocar numa frase e escolher <strong>Play from here</strong>. Para economizar espaço, desative <strong>Keep recordings</strong> em Settings. O texto continua lá de qualquer forma.</p>
-                    <!-- PENDING-BUILD --><!-- UX_REVIEW M5 and M8: imported audio kept by default (100 MB), played from the original otherwise; screen on while playing --><p>Os arquivos importados tocam do mesmo jeito: o Wren guarda uma cópia de cada um com até 100 MB. Um arquivo maior que você escolheu nos arquivos do celular toca de onde está, enquanto ainda estiver lá. Desative <strong>Keep imported audio</strong> em Settings para economizar espaço. A tela fica ligada enquanto você ouve.</p><!-- /PENDING-BUILD -->
+                    <p>As gravações feitas no Wren ficam guardadas, então você pode ouvi-las pela barra de reprodução, na parte de baixo da transcrição, tocar no tempo acima de um parágrafo, ou tocar numa frase e escolher <strong>Play</strong>. Para economizar espaço, desative <strong>Keep recordings</strong> em Settings. O texto continua lá de qualquer forma.</p>
+                    <p>Os arquivos importados tocam do mesmo jeito: o Wren guarda uma cópia de cada um com até 100 MB. Um arquivo maior que você escolheu nos arquivos do celular toca de onde está, enquanto ainda estiver lá. Desative <strong>Keep imported audio</strong> em Settings para economizar espaço. A tela fica ligada enquanto você ouve.</p>
+                    <p>O botão <strong>1×</strong> muda a velocidade, de 0,75× a 2×. Para liberar espaço depois, abra uma transcrição e toque em <strong>More options</strong> e depois em <strong>Remove audio</strong>. Quando houver áudio com mais de 30 dias, Settings também oferece <strong>Remove audio older than 30 days</strong>. O texto continua lá.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Corrigir uma palavra</h3>
-                    <p>Toque na frase, escolha <strong>Edit</strong>, mude as palavras e toque em <strong>Save</strong>. Deixe em branco para remover aquele trecho. Suas correções ficam guardadas e vão para tudo o que você copia, compartilha ou exporta. A busca, no alto da transcrição, encontra todos os lugares em que uma palavra aparece.</p>
+                    <p>Toque na frase, escolha <strong>Edit</strong>, mude as palavras e toque em <strong>Save</strong>. Deixe em branco para remover aquele trecho. Suas correções ficam guardadas e vão para tudo o que você copia, compartilha ou exporta. A busca, no alto da transcrição, encontra todos os lugares em que uma palavra aparece, e <strong>Replace</strong>, ali mesmo, troca todos de uma vez, só palavras inteiras, com <strong>Undo</strong> se você mudar de ideia.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Copiar o texto</h3>
-                    <p><strong>Copy</strong>, no alto da transcrição, copia o texto inteiro. <strong>Share</strong> envia tudo para outro app.</p>
-                    <!-- PENDING-BUILD --><!-- UX_REVIEW M6: Copy in the part bar, and long-press selection --><p>Para copiar um trecho, toque numa frase e escolha <strong>Copy</strong>, ou toque e mantenha pressionado o texto e arraste os marcadores de seleção para escolher exatamente as palavras que você quer.</p><!-- /PENDING-BUILD -->
+                    <p><strong>Copy</strong>, na parte de baixo da transcrição, copia o texto inteiro. <strong>Share</strong> envia tudo para outro app.</p>
+                    <p>Para copiar uma frase, toque nela e escolha <strong>Copy</strong>. Para outras palavras, toque e mantenha pressionado o texto e arraste os marcadores de seleção para escolher exatamente as que você quer.</p>
                 </div>
 
-                <!-- PENDING-BUILD --><!-- UX_REVIEW M7 and D8: Share audio, Save audio to a file, free -->
                 <div class="faq-item">
                     <h3>Salvar ou compartilhar o áudio</h3>
-                    <p>Abra a transcrição, toque em <strong>More options</strong> e depois em <strong>Share audio</strong> ou <strong>Save audio to a file</strong>. As gravações são salvas como arquivos M4A, que tocam em quase qualquer lugar. Isso é grátis.</p>
+                    <p>Abra a transcrição, toque em <strong>Export</strong>, escolha <strong>Audio</strong> e depois <strong>Save to a file</strong> ou <strong>Share as a file</strong>. Uma gravação vira um arquivo M4A, que toca em quase qualquer lugar. Um arquivo importado vai do jeito que veio. Isso é grátis.</p>
                 </div>
-                <!-- /PENDING-BUILD -->
 
                 <div class="faq-item">
                     <h3>O que são Text, SRT e WebVTT?</h3>
-                    <p>Text é texto simples, em parágrafos, para anotações, e-mail e documentos. SRT e WebVTT são arquivos de legenda, com o momento em que cada linha aparece, para editores de vídeo, players e a web. Para exportar, abra uma transcrição, toque em <strong>Export</strong>, escolha o formato e depois <strong>Save to a file</strong> ou <strong>Share as a file</strong>. Text é grátis. SRT, WebVTT e a opção <strong>Timestamps</strong>, que coloca a marcação de tempo no início de cada trecho, fazem parte do Pro.</p>
+                    <p>Text é texto simples, em parágrafos, para anotações, e-mail e documentos. SRT e WebVTT são arquivos de legenda, com o momento em que cada linha aparece, para editores de vídeo, players e a web. Para exportar, abra uma transcrição, toque em <strong>Export</strong>, escolha o formato e depois <strong>Save to a file</strong> ou <strong>Share as a file</strong>. Text é grátis. SRT, WebVTT e a opção <strong>Times in the text</strong>, que coloca a marcação de tempo no início de cada parágrafo, como [4:05], fazem parte do Pro.</p>
                 </div>
 
                 <div class="faq-item">
@@ -189,15 +188,15 @@
 
                 <div class="faq-item">
                     <h3>Já paguei, mas o Pro continua bloqueado</h3>
-                    <p>A compra fica vinculada à sua conta Google. No Wren, abra Settings e toque em <strong>Restore purchase</strong> (ou em <strong>I already paid</strong>, onde o Pro é oferecido), com o Google Play do celular conectado à conta que fez a compra. Se o Wren não conseguir se comunicar com o Google Play, confira a conexão e tente de novo daqui a pouco. Algumas formas de pagamento podem levar algum tempo para ser confirmadas, e o Pro é liberado assim que o Google Play confirma o pagamento.</p>
+                    <p>A compra fica vinculada à sua conta Google. No Wren, toque em <strong>Restore purchase</strong>, em Settings ou no fim da oferta do Pro, com o Google Play do celular conectado à conta que fez a compra. Se o Wren não conseguir se comunicar com o Google Play, confira a conexão e tente de novo daqui a pouco. Algumas formas de pagamento podem levar algum tempo para ser confirmadas, e o Pro é liberado assim que o Google Play confirma o pagamento.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Onde ficam minhas transcrições e como apagá-las?</h3>
                     <p>Elas ficam no armazenamento do próprio Wren, no celular. Para apagar uma, abra-a, toque em <strong>More options</strong> e depois em <strong>Delete</strong>; <strong>Undo</strong> aparece por alguns segundos em seguida. Desinstalar o Wren remove tudo o que ele guarda. O texto que você exportou ou compartilhou continua onde você o colocou.</p>
                     <p>O backup do Google na nuvem nunca inclui suas transcrições nem suas gravações.</p>
-                    <!-- PENDING-BUILD --><!-- DESIGN.md decision 5 (D5): device-to-device transfer carries transcripts and recordings --><p>Quando você configura um celular novo com a transferência de celular para celular do Android, suas transcrições e gravações vão junto, direto do celular antigo.</p><!-- /PENDING-BUILD -->
-                    <p>Antes de trocar de celular, exporte tudo aquilo de que você não pode abrir mão.</p>
+                    <p>Quando você configura um celular novo com a transferência de celular para celular do Android, suas transcrições e gravações vão junto, direto do celular antigo.</p>
+                    <p>Antes de trocar de celular, salve tudo aquilo de que você não pode abrir mão. Em Settings, <strong>Save all to a folder</strong> salva cada transcrição como arquivo de texto numa pasta que você escolhe, com o áudio, se quiser.</p>
                 </div>
 
                 <div class="faq-item">

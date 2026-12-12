@@ -148,7 +148,7 @@
                             <h3>Leia e compartilhe</h3>
                             <p>Veja as palavras surgirem e depois pesquise, corrija uma palavra, copie ou compartilhe o texto, ou exporte como arquivo.</p>
                             <!-- SLOT shots/transcript.png: a finished transcript in the reader -->
-                            <figure class="phone"><img src="/wren/shots/transcript.png" width="540" height="1170" loading="lazy" decoding="async" alt="Uma transcrição pronta em letras grandes, com Copy, Share, Export e Times acima do texto e um player embaixo."></figure>
+                            <figure class="phone"><img src="/wren/shots/transcript.png" width="540" height="1170" loading="lazy" decoding="async" alt="Uma transcrição pronta em letras grandes, com a marcação de tempo acima de cada parágrafo e, embaixo, um player e os botões Copy, Share e Export."></figure>
                         </li>
                     </ol>
                 </div>
@@ -158,20 +158,21 @@
 
         <section class="sec low" aria-labelledby="read-title">
             <div class="wrap split">
-                <!-- SLOT shots/part.png: a chosen sentence with Play from here and Edit, the player running -->
-                <figure class="phone"><img src="/wren/shots/part.png" width="540" height="1170" loading="lazy" decoding="async" alt="Uma transcrição com a marcação de tempo ao lado de cada frase. Uma frase está selecionada, com Play from here e Edit, e a gravação está tocando embaixo."></figure>
+                <!-- SLOT shots/part.png: a chosen sentence with Play, Copy and Edit, the player running -->
+                <figure class="phone"><img src="/wren/shots/part.png" width="540" height="1170" loading="lazy" decoding="async" alt="Uma transcrição com a marcação de tempo acima de cada parágrafo. Uma frase está selecionada e tocando, com Play, Copy e Edit logo acima do player, embaixo."></figure>
                 <div>
                     <p class="kicker">A leitura</p>
                     <h2 id="read-title">Leia, confira e <em>use&nbsp;o&nbsp;texto.</em></h2>
-                    <p class="lead">O texto aparece em letras grandes e fáceis de ler, e cada frase guarda o seu momento na gravação, então dá para ouvir de novo uma palavra duvidosa com um toque.</p>
+                    <p class="lead">O texto aparece em letras grandes e fáceis de ler, e cada parágrafo começa com o seu momento na gravação. Para ouvir de novo uma palavra duvidosa, toque nesse tempo, ou toque na frase e escolha Play.</p>
                     <ul class="ruled">
                         <li><b>Pesquise em todas as transcrições de uma vez</b> e abra direto na frase encontrada.</li>
                         <li><b>Toque numa frase</b> para ouvi-la na gravação ou para corrigir uma palavra. Suas correções ficam guardadas.</li>
+                        <li><b>Corrija um nome no texto inteiro</b>: pesquise na transcrição e substitua todas as ocorrências de uma só vez, com Undo para desfazer.</li>
                         <li><b>Copie ou compartilhe o texto inteiro</b>, ou exporte como arquivo de texto. Com o Pro, exporte legendas SRT e WebVTT.</li>
-                        <!-- PENDING-BUILD --><!-- UX_REVIEW M6: Copy in the part bar, and long-press selection --><li><b>Copie um trecho</b>: toque numa frase e escolha Copy, ou mantenha o dedo pressionado para selecionar as palavras que quiser.</li><!-- /PENDING-BUILD -->
-                        <!-- PENDING-BUILD --><!-- UX_REVIEW M7 and D8: Share audio, Save audio to a file (M4A), free --><li><b>Salve ou compartilhe o próprio áudio</b> como arquivo M4A, de graça.</li><!-- /PENDING-BUILD -->
-                        <!-- PENDING-BUILD --><!-- UX_REVIEW M5 and M8: imported audio plays; keepScreenOn during playback --><li><b>Os áudios importados também tocam</b>, e a tela fica ligada enquanto você ouve.</li><!-- /PENDING-BUILD -->
-                        <!-- PENDING-BUILD --><!-- UX_REVIEW M4: change the language from the transcript and transcribe it again --><li><b>Idioma errado?</b> Troque o idioma na própria transcrição e o Wren transcreve de novo, sem mexer nos seus ajustes.</li><!-- /PENDING-BUILD -->
+                        <li><b>Copie um trecho</b>: toque numa frase e escolha Copy, ou mantenha o dedo pressionado para selecionar as palavras que quiser.</li>
+                        <li><b>Salve ou compartilhe o próprio áudio</b>, de graça: uma gravação como arquivo M4A, um arquivo importado do jeito que veio.</li>
+                        <li><b>Os áudios importados também tocam</b>, mais devagar ou mais rápido se você quiser (de 0,75× a 2×), e a tela fica ligada enquanto você ouve.</li>
+                        <li><b>Idioma errado?</b> Troque o idioma na própria transcrição, mesmo no meio do trabalho, e o Wren transcreve de novo, sem mexer nos seus ajustes.</li>
                     </ul>
                 </div>
             </div>
@@ -258,9 +259,9 @@
                         <ul class="ruled">
                             <li>Os primeiros 15 minutos de cada gravação ou arquivo</li>
                             <li>Transcrição Standard, em 99 idiomas</li>
-                            <li>Pesquisar, ouvir de novo e corrigir palavras</li>
+                            <li>Pesquisar, ouvir de novo, corrigir palavras e substituí-las no texto inteiro</li>
                             <li>Copiar e compartilhar o texto, e exportar como arquivo de texto</li>
-                            <!-- PENDING-BUILD --><!-- UX_REVIEW M7 and D8 --><li>Salvar ou compartilhar o áudio</li><!-- /PENDING-BUILD -->
+                            <li>Salvar ou compartilhar o áudio</li>
                             <li>Quantas transcrições você quiser, um arquivo por vez</li>
                         </ul>
                     </div>
@@ -311,12 +312,12 @@
                     </details>
                     <details>
                         <summary>Funciona sem internet?</summary>
-                        <p>Sim. Gravar e transcrever funcionam no modo avião. O Wren confere a compra do Pro com o Google Play quando consegue e, quando não consegue, segue com o que já sabe. Só o download do Accurate precisa de conexão.</p>
+                        <p>Sim. Gravar e transcrever funcionam no modo avião. O Wren confere a compra do Pro com o Google Play quando consegue e, quando não consegue, segue com o que já sabe. Só a compra do Pro e o download do Accurate precisam de conexão.</p>
                     </details>
                     <details>
                         <summary>Como o Wren se sai em português?</summary>
                         <p>Depende mais da gravação do que de qualquer outra coisa. No nosso teste com português do Brasil, feito de frases lidas em voz alta e cheias de nomes próprios, o Standard errou cerca de 19 palavras em 100, quase o mesmo que em inglês no mesmo teste, e o Accurate cerca de 12. Com ruído de fundo acrescentado, os dois erraram mais, e a vantagem do Accurate aumentou.</p>
-                        <p>Para um texto que você vai citar ou publicar, use o Accurate e confira nomes e números na gravação: basta tocar numa frase para ouvir aquele trecho, e você pode corrigir qualquer palavra. Escolha Portuguese em Settings, em Spoken language, para o Wren não precisar adivinhar o idioma. O português de Portugal não foi medido à parte, então faça antes um teste curto.</p>
+                        <p>Para um texto que você vai citar ou publicar, use o Accurate e confira nomes e números na gravação: toque numa frase e escolha Play para ouvir aquele trecho, e você pode corrigir qualquer palavra. Escolha Portuguese em Settings, em Spoken language, para o Wren não precisar adivinhar o idioma. O português de Portugal não foi medido à parte, então faça antes um teste curto.</p>
                     </details>
                     <details>
                         <summary>Quanto tempo leva?</summary>

@@ -148,7 +148,7 @@
                             <h3>Lesen und teilen</h3>
                             <p>Sehen Sie zu, wie die Wörter erscheinen. Danach können Sie suchen, Wörter korrigieren, den Text kopieren oder teilen oder als Datei exportieren.</p>
                             <!-- SLOT shots/transcript.png: a finished transcript in the reader -->
-                            <figure class="phone"><img src="/wren/shots/transcript.png" width="540" height="1170" loading="lazy" decoding="async" alt="Ein fertiges Transkript in großer Schrift, darüber die Schaltflächen „Copy“, „Share“, „Export“ und „Times“, unten eine Wiedergabeleiste."></figure>
+                            <figure class="phone"><img src="/wren/shots/transcript.png" width="540" height="1170" loading="lazy" decoding="async" alt="Ein fertiges Transkript in großer Schrift, über jedem Absatz seine Zeitangabe, unten eine Wiedergabeleiste und die Schaltflächen „Copy“, „Share“ und „Export“."></figure>
                         </li>
                     </ol>
                 </div>
@@ -158,20 +158,21 @@
 
         <section class="sec low" aria-labelledby="read-title">
             <div class="wrap split">
-                <!-- SLOT shots/part.png: a chosen sentence with Play from here and Edit, the player running -->
-                <figure class="phone"><img src="/wren/shots/part.png" width="540" height="1170" loading="lazy" decoding="async" alt="Ein Transkript mit einer Zeitangabe neben jedem Satz. Ein Satz ist ausgewählt, darunter „Play from here“ und „Edit“, und unten wird die Aufnahme abgespielt."></figure>
+                <!-- SLOT shots/part.png: a chosen sentence with Play, Copy and Edit, the player running -->
+                <figure class="phone"><img src="/wren/shots/part.png" width="540" height="1170" loading="lazy" decoding="async" alt="Ein Transkript mit einer Zeitangabe über jedem Absatz. Ein Satz ist ausgewählt und wird abgespielt, darunter „Play“, „Copy“ und „Edit“, unten die Wiedergabeleiste."></figure>
                 <div>
                     <p class="kicker">Die Leseansicht</p>
                     <h2 id="read-title">Lesen, prüfen, <em>weiterverwenden.</em></h2>
-                    <p class="lead">Der Text erscheint in großer, gut lesbarer Schrift, und jeder Satz ist mit seiner Stelle in der Aufnahme verknüpft. So hören Sie ein Wort, bei dem Sie unsicher sind, mit einem Fingertipp noch einmal an.</p>
+                    <p class="lead">Der Text erscheint in großer, gut lesbarer Schrift, und jeder Absatz beginnt mit seiner Zeitangabe in der Aufnahme. Um ein Wort, bei dem Sie unsicher sind, noch einmal zu hören, tippen Sie auf diese Zeitangabe, oder tippen Sie auf den Satz und dann auf „Play“.</p>
                     <ul class="ruled">
                         <li><b>Alle Transkripte auf einmal durchsuchen</b> und direkt beim passenden Satz öffnen.</li>
                         <li><b>Auf einen Satz tippen</b>, um ihn in der Aufnahme anzuhören oder ein Wort zu korrigieren. Ihre Korrekturen bleiben erhalten.</li>
+                        <li><b>Einen Namen überall korrigieren</b>: Suchen Sie ihn im Transkript und ersetzen Sie alle Treffer in einem Schritt, mit „Undo“ zum Rückgängigmachen.</li>
                         <li><b>Den ganzen Text kopieren, teilen</b> oder als Textdatei exportieren. Mit Pro auch als Untertitel im Format SRT oder WebVTT.</li>
-                        <!-- PENDING-BUILD --><!-- UX_REVIEW M6: Copy in the part bar, and long-press selection --><li><b>Einzelne Passagen kopieren</b>: Tippen Sie auf einen Satz und wählen Sie „Copy“, oder halten Sie den Text gedrückt, um beliebige Wörter zu markieren.</li><!-- /PENDING-BUILD -->
-                        <!-- PENDING-BUILD --><!-- UX_REVIEW M7 and D8: Share audio, Save audio to a file (M4A), free --><li><b>Das Audio selbst speichern oder teilen</b>, als M4A-Datei und kostenlos.</li><!-- /PENDING-BUILD -->
-                        <!-- PENDING-BUILD --><!-- UX_REVIEW M5 and M8: imported audio plays; keepScreenOn during playback --><li><b>Auch importierte Sprachnachrichten lassen sich abspielen</b>, und der Bildschirm bleibt an, solange Sie zuhören.</li><!-- /PENDING-BUILD -->
-                        <!-- PENDING-BUILD --><!-- UX_REVIEW M4: change the language from the transcript and transcribe it again --><li><b>Falsche Sprache erkannt?</b> Ändern Sie sie direkt im Transkript, und Wren transkribiert neu, ohne dass sich Ihre Einstellungen ändern.</li><!-- /PENDING-BUILD -->
+                        <li><b>Einzelne Passagen kopieren</b>: Tippen Sie auf einen Satz und wählen Sie „Copy“, oder halten Sie den Text gedrückt, um beliebige Wörter zu markieren.</li>
+                        <li><b>Das Audio selbst speichern oder teilen</b>, kostenlos: eine Aufnahme als M4A-Datei, eine importierte Datei so, wie sie kam.</li>
+                        <li><b>Auch importierte Sprachnachrichten lassen sich abspielen</b>, auf Wunsch langsamer oder schneller (0,75× bis 2×), und der Bildschirm bleibt an, solange Sie zuhören.</li>
+                        <li><b>Falsche Sprache erkannt?</b> Ändern Sie sie direkt im Transkript, auch mitten in der Transkription, und Wren transkribiert neu, ohne dass sich Ihre Einstellungen ändern.</li>
                     </ul>
                 </div>
             </div>
@@ -256,9 +257,9 @@
                         <ul class="ruled">
                             <li>Die ersten 15 Minuten jeder Aufnahme und jeder Datei</li>
                             <li>Transkription mit Standard, in 99 Sprachen</li>
-                            <li>Suchen, abspielen und Wörter korrigieren</li>
+                            <li>Suchen, abspielen, Wörter korrigieren und überall ersetzen</li>
                             <li>Text kopieren, teilen und als Textdatei exportieren</li>
-                            <!-- PENDING-BUILD --><!-- UX_REVIEW M7 and D8 --><li>Audio speichern oder teilen</li><!-- /PENDING-BUILD -->
+                            <li>Audio speichern oder teilen</li>
                             <li>So viele Transkripte, wie Sie möchten, eine Datei nach der anderen</li>
                         </ul>
                     </div>
@@ -311,7 +312,7 @@
                     </details>
                     <details>
                         <summary>Funktioniert Wren ohne Internet?</summary>
-                        <p>Ja. Aufnehmen und Transkribieren funktionieren beide im Flugmodus. Wren prüft den Pro-Kauf bei Google Play, wenn eine Verbindung besteht, und arbeitet sonst mit dem zuletzt bekannten Stand weiter. Nur der Download von Accurate braucht eine Verbindung.</p>
+                        <p>Ja. Aufnehmen und Transkribieren funktionieren beide im Flugmodus. Wren prüft den Pro-Kauf bei Google Play, wenn eine Verbindung besteht, und arbeitet sonst mit dem zuletzt bekannten Stand weiter. Nur der Kauf von Pro und der Download von Accurate brauchen eine Verbindung.</p>
                     </details>
                     <!-- Not in the English page: the app's interface is English only. -->
                     <details>
@@ -320,7 +321,7 @@
                     </details>
                     <details>
                         <summary>Wie genau erkennt Wren Deutsch?</summary>
-                        <p>Das hängt vor allem von der Aufnahme ab. In unserem Test mit vorgelesenen deutschen Sätzen machte Accurate etwa halb so viele Fehler wie Standard. Mit Hintergrundgeräuschen waren es bei beiden Modellen deutlich mehr, deshalb nehmen Sie am besten nah am Sprecher und in ruhiger Umgebung auf. Jedes Wort lässt sich im Text korrigieren, und wenn Sie auf einen Satz tippen, können Sie die Stelle noch einmal anhören.</p>
+                        <p>Das hängt vor allem von der Aufnahme ab. In unserem Test mit vorgelesenen deutschen Sätzen machte Accurate etwa halb so viele Fehler wie Standard. Mit Hintergrundgeräuschen waren es bei beiden Modellen deutlich mehr, deshalb nehmen Sie am besten nah am Sprecher und in ruhiger Umgebung auf. Jedes Wort lässt sich im Text korrigieren, und wenn Sie auf einen Satz tippen und „Play“ wählen, hören Sie die Stelle noch einmal.</p>
                     </details>
                     <details>
                         <summary>Wie lange dauert es?</summary>

@@ -67,19 +67,19 @@
 
                 <div class="faq-item">
                     <h3>Does it keep going with the screen off?</h3>
-                    <p>Yes. While Wren transcribes, a notification shows its progress, and the work carries on with the screen off or while you use another app. You can rotate the phone, leave Wren and come back without losing the job. If you stop a job, the text so far is kept, and <strong>Carry on</strong> picks it up from there. If something else stops a job part way, a notification says so, and Wren carries on the next time you open it.</p>
+                    <p>Yes. While Wren transcribes, a notification shows its progress, and the work carries on with the screen off or while you use another app. You can rotate the phone, leave Wren and come back without losing the job. When it is done, the "Transcript ready" notification has <strong>Copy text</strong> and <strong>Share</strong>, so you can use the text without opening Wren. If you stop a job, the text so far is kept, and <strong>Carry on</strong> picks it up from there. If something else stops a job part way, a notification says so, and Wren carries on the next time you open it.</p>
                     <p>Android 15 and later allow an app about 6 hours of this kind of work a day. If a very long job reaches that, Wren keeps its place, shows a "Transcription paused" notification, and carries on when you next open it. If your phone's battery saver still stops Wren, set its battery use to Unrestricted in the phone's Settings, under Apps, Wren, Battery.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Recording with the screen off</h3>
                     <p>Recording keeps going with the screen off or in another app, and a notification lets you pause or stop it. If a phone call or another app takes the microphone, that stretch is silent, and recording picks up again when the microphone is free. With the free version, Wren reminds you from 12 minutes that it transcribes the first 15. The whole recording is always kept.</p>
-                    <!-- PENDING-BUILD --><!-- UX_REVIEW M9: "Recording stopped" notification --><p>If a recording stops by itself, for example when the phone runs out of space, Wren tells you with a notification, and everything recorded until then is saved.</p><!-- /PENDING-BUILD -->
+                    <p>If a recording stops by itself, for example when the phone runs out of space, everything recorded until then is saved. If you are in another app, a notification tells you, and the transcript says when and why the recording stopped.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Standard or Accurate?</h3>
-                    <p>Standard is quick and comes with the app. Accurate makes fewer mistakes but is slower, and is part of Pro. It is a 190 MB download from Google Play, made only when you choose it in Settings; Google Play may ask before it downloads over mobile data. To free the space, remove Accurate in Settings. Your transcripts are not affected.</p>
+                    <p>Standard is quick and comes with the app. Accurate makes fewer mistakes but is slower, and is part of Pro. It is a 190 MB download from Google Play, made only when you choose Accurate; Google Play may ask before it downloads over mobile data. To free the space, remove Accurate in Settings. Your transcripts are not affected.</p>
                 </div>
 
                 <div class="faq-item" id="accuracy">
@@ -94,7 +94,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <p>The commonest causes of mistakes are noise, a phone far from the speaker, people talking over each other, strong accents, and names or technical words. Record close to the speaker where you can, and check names and numbers against the recording: tap a sentence and choose <strong>Play from here</strong> to hear it.</p>
+                    <p>The commonest causes of mistakes are noise, a phone far from the speaker, people talking over each other, strong accents, and names or technical words. Record close to the speaker where you can, and check names and numbers against the recording: tap a sentence and choose <strong>Play</strong> to hear it.</p>
                 </div>
 
                 <div class="faq-item" id="languages">
@@ -118,7 +118,7 @@
                 <div class="faq-item">
                     <h3>The language is wrong</h3>
                     <p>Detection can guess wrong on very short recordings. To set the language for every new recording and file, choose it in Settings under <strong>Spoken language</strong>, which also saves a moment at the start. To redo a transcript in that language, open it, tap <strong>More options</strong>, then <strong>Transcribe again</strong>, as long as its audio is still on the phone.</p>
-                    <!-- PENDING-BUILD --><!-- UX_REVIEW M4: change the language from the transcript --><p>To fix a transcript that came out in the wrong language, tap <strong>Change</strong> next to the language under its title, choose the right language, and Wren transcribes it again in that language. Your settings stay as they are.</p><!-- /PENDING-BUILD -->
+                    <p>To fix a transcript that came out in the wrong language, tap <strong>Change</strong> next to the language under its title, choose the right language, then tap <strong>Transcribe again</strong>. Your settings stay as they are. While Wren is still transcribing, tap <strong>Wrong language?</strong> under the title instead.</p>
                 </div>
 
                 <div class="faq-item">
@@ -134,36 +134,35 @@
 
                 <div class="faq-item">
                     <h3>My file is longer than 15 minutes</h3>
-                    <p>The free version transcribes the first 15 minutes of every recording or file, and keeps the whole of it. The transcript then shows <strong>First 15 minutes</strong>. With Pro, tap <strong>Transcribe the rest</strong>: Wren carries on from minute 15 and adds the rest after your text, corrections included. Pro also transcribes longer files in one go from the start.</p>
+                    <p>The free version transcribes the first 15 minutes of every recording or file, and keeps the whole of it. For a 20-minute file, the line under the title then says <strong>first 15 of 20 min</strong>, and the text ends with <strong>Transcribed up to 15:00 of 20:00.</strong> With Pro, tap <strong>Transcribe the rest</strong> there: Wren carries on from minute 15 and adds the rest after your text, corrections included. Pro also transcribes longer files in one go from the start.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Playing back the audio</h3>
-                    <p>Recordings made in Wren are kept, so you can play them from the bar at the bottom of the transcript, or tap a sentence and choose <strong>Play from here</strong>. To save space, turn off <strong>Keep recordings</strong> in Settings. The text stays either way.</p>
-                    <!-- PENDING-BUILD --><!-- UX_REVIEW M5 and M8: imported audio kept by default (100 MB), played from the original otherwise; screen on while playing --><p>Imported files play back the same way: Wren keeps a copy of each one up to 100 MB. A larger file you picked from your phone's files plays from where it is, while it is still there. Turn off <strong>Keep imported audio</strong> in Settings to save space. The screen stays on while you listen.</p><!-- /PENDING-BUILD -->
+                    <p>Recordings made in Wren are kept, so you can play them from the player at the bottom of the transcript, tap the time above a paragraph, or tap a sentence and choose <strong>Play</strong>. To save space, turn off <strong>Keep recordings</strong> in Settings. The text stays either way.</p>
+                    <p>Imported files play back the same way: Wren keeps a copy of each one up to 100 MB. A larger file you picked from your phone's files plays from where it is, while it is still there. Turn off <strong>Keep imported audio</strong> in Settings to save space. The screen stays on while you listen.</p>
+                    <p>The <strong>1×</strong> button changes the speed, from 0.75× to 2×. To free space later, open a transcript and tap <strong>More options</strong>, then <strong>Remove audio</strong>. Once some audio is over 30 days old, Settings also offers <strong>Remove audio older than 30 days</strong>. The text stays.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Fixing a word</h3>
-                    <p>Tap the sentence, choose <strong>Edit</strong>, change the words and tap <strong>Save</strong>. Leave it empty to remove that part. Your corrections are kept, and they go into everything you copy, share or export. Search, at the top of a transcript, finds every place a word appears.</p>
+                    <p>Tap the sentence, choose <strong>Edit</strong>, change the words and tap <strong>Save</strong>. Leave it empty to remove that part. Your corrections are kept, and they go into everything you copy, share or export. Search, at the top of a transcript, finds every place a word appears, and <strong>Replace</strong> there changes them all at once, whole words only, with <strong>Undo</strong> if you change your mind.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Copying the text</h3>
-                    <p><strong>Copy</strong>, at the top of a transcript, copies all the text. <strong>Share</strong> sends all of it to another app.</p>
-                    <!-- PENDING-BUILD --><!-- UX_REVIEW M6: Copy in the part bar, and long-press selection --><p>To copy one passage, tap a sentence and choose <strong>Copy</strong>, or press and hold on the text and drag the handles to select exactly the words you want.</p><!-- /PENDING-BUILD -->
+                    <p><strong>Copy</strong>, at the bottom of a transcript, copies all the text. <strong>Share</strong> sends all of it to another app.</p>
+                    <p>To copy one sentence, tap it and choose <strong>Copy</strong>. For any other words, press and hold on the text and drag the handles to select exactly the ones you want.</p>
                 </div>
 
-                <!-- PENDING-BUILD --><!-- UX_REVIEW M7 and D8: Share audio, Save audio to a file, free -->
                 <div class="faq-item">
                     <h3>Saving or sharing the audio</h3>
-                    <p>Open the transcript, tap <strong>More options</strong>, then <strong>Share audio</strong> or <strong>Save audio to a file</strong>. Recordings are saved as M4A files, which play almost anywhere. This is free.</p>
+                    <p>Open the transcript, tap <strong>Export</strong>, choose <strong>Audio</strong>, then <strong>Save to a file</strong> or <strong>Share as a file</strong>. A recording becomes an M4A file, which plays almost anywhere. An imported file goes as it came. This is free.</p>
                 </div>
-                <!-- /PENDING-BUILD -->
 
                 <div class="faq-item">
                     <h3>What are Text, SRT and WebVTT?</h3>
-                    <p>Text is plain paragraphs, for notes, email and documents. SRT and WebVTT are subtitle files, with the time each line appears, for video editors, players and the web. To export, open a transcript, tap <strong>Export</strong>, choose the format, then <strong>Save to a file</strong> or <strong>Share as a file</strong>. Text is free. SRT, WebVTT and the <strong>Timestamps</strong> switch, which starts each part with its time, are part of Pro.</p>
+                    <p>Text is plain paragraphs, for notes, email and documents. SRT and WebVTT are subtitle files, with the time each line appears, for video editors, players and the web. To export, open a transcript, tap <strong>Export</strong>, choose the format, then <strong>Save to a file</strong> or <strong>Share as a file</strong>. Text is free. SRT, WebVTT and the <strong>Times in the text</strong> switch, which starts each paragraph with its time, like [4:05], are part of Pro.</p>
                 </div>
 
                 <div class="faq-item">
@@ -174,15 +173,15 @@
 
                 <div class="faq-item">
                     <h3>I already paid, but Pro is locked</h3>
-                    <p>A purchase belongs to your Google account. In Wren, open Settings and tap <strong>Restore purchase</strong> (or <strong>I already paid</strong> where Pro is offered) while the phone is signed in to Google Play with the account that made the purchase. If Wren cannot reach Google Play, check the connection and try again in a moment. Some payment methods take a while to go through, and Pro unlocks as soon as Google Play confirms the payment.</p>
+                    <p>A purchase belongs to your Google account. In Wren, tap <strong>Restore purchase</strong>, in Settings or at the bottom of the Pro offer, while the phone is signed in to Google Play with the account that made the purchase. If Wren cannot reach Google Play, check the connection and try again in a moment. Some payment methods take a while to go through, and Pro unlocks as soon as Google Play confirms the payment.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3>Where are my transcripts, and how do I delete them?</h3>
                     <p>They are in Wren's own storage on the phone. To delete one, open it, tap <strong>More options</strong>, then <strong>Delete</strong>; <strong>Undo</strong> shows for a few seconds afterwards. Uninstalling Wren removes everything it keeps. Text you exported or shared stays where you put it.</p>
                     <p>Google's cloud backup never includes your transcripts or recordings.</p>
-                    <!-- PENDING-BUILD --><!-- DESIGN.md decision 5 (D5): device-to-device transfer carries transcripts and recordings --><p>When you set up a new phone with Android's phone-to-phone transfer, your transcripts and recordings move with it, straight from the old phone.</p><!-- /PENDING-BUILD -->
-                    <p>Before you change phones, export anything you cannot do without.</p>
+                    <p>When you set up a new phone with Android's phone-to-phone transfer, your transcripts and recordings move with it, straight from the old phone.</p>
+                    <p>Before you change phones, save anything you cannot do without. In Settings, <strong>Save all to a folder</strong> saves each transcript as a text file in a folder you choose, with its audio if you like.</p>
                 </div>
 
                 <div class="faq-item">
