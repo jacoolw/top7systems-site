@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wren: Support | Top 7 Systems</title>
+    <meta name="description" content="Support for Wren, the offline speech to text app for Android: how long a transcript takes, Standard and Accurate, accuracy and languages, importing voice notes, files over 15 minutes, subtitles, privacy and restoring a purchase.">
+    <link rel="canonical" href="https://top7systems.net/wren/support">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .faq-item p + p, .faq-item p + ul, .faq-item ul + p, .faq-item p + table, .faq-item table + p { margin-top: 10px; }
+        .faq-item ul { margin-bottom: 0; }
+        .faq-item ul li:last-child { margin-bottom: 0; }
+        .doc td:not(:first-child), .doc th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+        .table-scroll { overflow-x: auto; }
+        .doc tbody th { text-transform: none; letter-spacing: 0; font-size: inherit; color: inherit; }
+    </style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="logo">
+                    <div class="logo-icon"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#4338ca"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#logo-grad)"/><text x="16" y="21.5" text-anchor="middle" fill="white" font-family="Inter, sans-serif" font-weight="700" font-size="13">T7</text></svg></div>
+                    <span class="logo-text">Top 7 Systems</span>
+                </a>
+                <a href="mailto:support@top7systems.net" class="header-contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="doc">
+            <a href="/wren/" class="back-link">&larr; Back to Wren</a>
+            <h1>Wren: Support</h1>
+
+            <section>
+                <h2>Get in touch</h2>
+                <p>Email <a href="mailto:support@top7systems.net">support@top7systems.net</a>. Tell us your phone model and its Android version, the Wren version (under About at the bottom of Settings in the app), the length and kind of recording, whether you used Standard or Accurate, and what you expected and what happened instead. A few words on how the recording sounds (a meeting room, a phone call, a windy street) help more than anything.</p>
+            </section>
+
+            <section>
+                <h2>Which phones</h2>
+                <p>Wren runs on 64-bit Android phones with Android 10 or later. It is coming soon to Google Play.</p>
+                <!-- On launch day, link Google Play here: https://play.google.com/store/apps/details?id=net.top7systems.speechtotext -->
+            </section>
+
+            <section>
+                <h2>Common questions</h2>
+
+                <div class="faq-item" id="speed">
+                    <h3>How long does a transcript take?</h3>
+                    <p>On a mid-range phone, Standard turns an hour of audio into text in about 25 minutes, and the first words show within a minute. Accurate is slower than the recording itself: an hour of audio takes about an hour and a half. Wren shows how long is left as it goes. Faster phones take less time, and a hot phone can slow down. Everything runs on the phone, so your connection makes no difference.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Does it keep going with the screen off?</h3>
+                    <p>Yes. While Wren transcribes, a notification shows its progress, and the work carries on with the screen off or while you use another app. You can rotate the phone, leave Wren and come back without losing the job. If you stop a job, the text so far is kept, and <strong>Carry on</strong> picks it up from there. If something else stops a job part way, a notification says so, and Wren carries on the next time you open it.</p>
+                    <p>Android 15 and later allow an app about 6 hours of this kind of work a day. If a very long job reaches that, Wren keeps its place, shows a "Transcription paused" notification, and carries on when you next open it. If your phone's battery saver still stops Wren, set its battery use to Unrestricted in the phone's Settings, under Apps, Wren, Battery.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Recording with the screen off</h3>
+                    <p>Recording keeps going with the screen off or in another app, and a notification lets you pause or stop it. If a phone call or another app takes the microphone, that stretch is silent, and recording picks up again when the microphone is free. With the free version, Wren reminds you from 12 minutes that it transcribes the first 15. The whole recording is always kept.</p>
+                    <!-- PENDING-BUILD --><!-- UX_REVIEW M9: "Recording stopped" notification --><p>If a recording stops by itself, for example when the phone runs out of space, Wren tells you with a notification, and everything recorded until then is saved.</p><!-- /PENDING-BUILD -->
+                </div>
+
+                <div class="faq-item">
+                    <h3>Standard or Accurate?</h3>
+                    <p>Standard is quick and comes with the app. Accurate makes fewer mistakes but is slower, and is part of Pro. It is a 190 MB download from Google Play, made only when you choose it in Settings; Google Play may ask before it downloads over mobile data. To free the space, remove Accurate in Settings. Your transcripts are not affected.</p>
+                </div>
+
+                <div class="faq-item" id="accuracy">
+                    <h3>How accurate is it?</h3>
+                    <p>It depends most on the recording. We measured both models on 57 minutes of English read aloud by 20 different speakers (LibriSpeech), as it is, with background noise added, and with a second voice talking quietly behind. These are the words wrong in every 100:</p>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th scope="col">Words wrong per 100</th><th scope="col">Clear</th><th scope="col">Noise</th><th scope="col">Second voice</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Standard</th><td>10</td><td>15</td><td>26</td></tr>
+                                <tr><th scope="row">Accurate</th><td>6</td><td>9</td><td>14</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>The commonest causes of mistakes are noise, a phone far from the speaker, people talking over each other, strong accents, and names or technical words. Record close to the speaker where you can, and check names and numbers against the recording: tap a sentence and choose <strong>Play from here</strong> to hear it.</p>
+                </div>
+
+                <div class="faq-item" id="languages">
+                    <h3>Which languages work?</h3>
+                    <p>Wren knows 99 languages and detects the one spoken by itself, or you can choose it in Settings under <strong>Spoken language</strong>. We have measured five, on FLEURS, a public set of Wikipedia sentences read aloud. They are full of names, so the figures are higher than in the English test above:</p>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th scope="col">Words wrong per 100</th><th scope="col">Standard</th><th scope="col">Accurate</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">English</th><td>21</td><td>9</td></tr>
+                                <tr><th scope="row">Spanish</th><td>14</td><td>8</td></tr>
+                                <tr><th scope="row">Portuguese (Brazil)</th><td>19</td><td>12</td></tr>
+                                <tr><th scope="row">German</th><td>22</td><td>11</td></tr>
+                                <tr><th scope="row">French</th><td>31</td><td>17</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Accurate made at least a third fewer mistakes than Standard in every one of them. With background noise added, both made more mistakes in every language, most of all in German and French, so record close to the speaker. For other languages, try a short recording first.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>The language is wrong</h3>
+                    <p>Detection can guess wrong on very short recordings. To set the language for every new recording and file, choose it in Settings under <strong>Spoken language</strong>, which also saves a moment at the start. To redo a transcript in that language, open it, tap <strong>More options</strong>, then <strong>Transcribe again</strong>, as long as its audio is still on the phone.</p>
+                    <!-- PENDING-BUILD --><!-- UX_REVIEW M4: change the language from the transcript --><p>To fix a transcript that came out in the wrong language, tap <strong>Change</strong> next to the language under its title, choose the right language, and Wren transcribes it again in that language. Your settings stay as they are.</p><!-- /PENDING-BUILD -->
+                </div>
+
+                <div class="faq-item">
+                    <h3>How do I import a file or a voice note?</h3>
+                    <p>Tap <strong>Import</strong> and choose an audio or video file. You can also share a file to Wren from another app:</p>
+                    <ul>
+                        <li>In WhatsApp, press and hold a voice note, tap Share, and choose Wren.</li>
+                        <li>In your recorder app or Files, open the file's share menu and choose Wren.</li>
+                        <li>Audio files can be M4A, MP3, WAV, FLAC, Ogg, Opus or AMR. For an MP4 or WebM video, Wren uses its sound.</li>
+                    </ul>
+                    <p>The free version takes one file at a time. Several files at once are part of Pro.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>My file is longer than 15 minutes</h3>
+                    <p>The free version transcribes the first 15 minutes of every recording or file, and keeps the whole of it. The transcript then shows <strong>First 15 minutes</strong>. With Pro, tap <strong>Transcribe the rest</strong>: Wren carries on from minute 15 and adds the rest after your text, corrections included. Pro also transcribes longer files in one go from the start.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Playing back the audio</h3>
+                    <p>Recordings made in Wren are kept, so you can play them from the bar at the bottom of the transcript, or tap a sentence and choose <strong>Play from here</strong>. To save space, turn off <strong>Keep recordings</strong> in Settings. The text stays either way.</p>
+                    <!-- PENDING-BUILD --><!-- UX_REVIEW M5 and M8: imported audio kept by default (100 MB), played from the original otherwise; screen on while playing --><p>Imported files play back the same way: Wren keeps a copy of each one up to 100 MB. A larger file you picked from your phone's files plays from where it is, while it is still there. Turn off <strong>Keep imported audio</strong> in Settings to save space. The screen stays on while you listen.</p><!-- /PENDING-BUILD -->
+                </div>
+
+                <div class="faq-item">
+                    <h3>Fixing a word</h3>
+                    <p>Tap the sentence, choose <strong>Edit</strong>, change the words and tap <strong>Save</strong>. Leave it empty to remove that part. Your corrections are kept, and they go into everything you copy, share or export. Search, at the top of a transcript, finds every place a word appears.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Copying the text</h3>
+                    <p><strong>Copy</strong>, at the top of a transcript, copies all the text. <strong>Share</strong> sends all of it to another app.</p>
+                    <!-- PENDING-BUILD --><!-- UX_REVIEW M6: Copy in the part bar, and long-press selection --><p>To copy one passage, tap a sentence and choose <strong>Copy</strong>, or press and hold on the text and drag the handles to select exactly the words you want.</p><!-- /PENDING-BUILD -->
+                </div>
+
+                <!-- PENDING-BUILD --><!-- UX_REVIEW M7 and D8: Share audio, Save audio to a file, free -->
+                <div class="faq-item">
+                    <h3>Saving or sharing the audio</h3>
+                    <p>Open the transcript, tap <strong>More options</strong>, then <strong>Share audio</strong> or <strong>Save audio to a file</strong>. Recordings are saved as M4A files, which play almost anywhere. This is free.</p>
+                </div>
+                <!-- /PENDING-BUILD -->
+
+                <div class="faq-item">
+                    <h3>What are Text, SRT and WebVTT?</h3>
+                    <p>Text is plain paragraphs, for notes, email and documents. SRT and WebVTT are subtitle files, with the time each line appears, for video editors, players and the web. To export, open a transcript, tap <strong>Export</strong>, choose the format, then <strong>Save to a file</strong> or <strong>Share as a file</strong>. Text is free. SRT, WebVTT and the <strong>Timestamps</strong> switch, which starts each part with its time, are part of Pro.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Does anything leave my phone?</h3>
+                    <p>Your audio and your transcripts do not. Wren turns speech into text on the phone, works in flight mode, and has no account and no server. Text leaves the phone only when you copy, share or export it.</p>
+                    <p>Google Play is used for buying and restoring Pro and for the Accurate download. Google's billing library inside Wren also sends Google a short report on how it is working, with the phone model, Android version, language and country settings, and network type, never audio or text. The <a href="/wren/privacy">privacy policy</a> has the details.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>I already paid, but Pro is locked</h3>
+                    <p>A purchase belongs to your Google account. In Wren, open Settings and tap <strong>Restore purchase</strong> (or <strong>I already paid</strong> where Pro is offered) while the phone is signed in to Google Play with the account that made the purchase. If Wren cannot reach Google Play, check the connection and try again in a moment. Some payment methods take a while to go through, and Pro unlocks as soon as Google Play confirms the payment.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Where are my transcripts, and how do I delete them?</h3>
+                    <p>They are in Wren's own storage on the phone. To delete one, open it, tap <strong>More options</strong>, then <strong>Delete</strong>; <strong>Undo</strong> shows for a few seconds afterwards. Uninstalling Wren removes everything it keeps. Text you exported or shared stays where you put it.</p>
+                    <p>Google's cloud backup never includes your transcripts or recordings.</p>
+                    <!-- PENDING-BUILD --><!-- DESIGN.md decision 5 (D5): device-to-device transfer carries transcripts and recordings --><p>When you set up a new phone with Android's phone-to-phone transfer, your transcripts and recordings move with it, straight from the old phone.</p><!-- /PENDING-BUILD -->
+                    <p>Before you change phones, export anything you cannot do without.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What Wren does not do</h3>
+                    <ul>
+                        <li>It is not a keyboard for voice typing. It turns recordings and audio files into text, and does not type into other apps.</li>
+                        <li>It does not show words while you are still recording. It transcribes when you tap <strong>Stop and transcribe</strong>.</li>
+                        <li>It does not mark who is speaking. The text comes in paragraphs.</li>
+                        <li>It does not upload your audio or transcripts, or back them up to a cloud.</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Is it legal to record people?</h3>
+                    <p>The rules on recording conversations differ between countries and states. In many places you need the agreement of the people being recorded. Wren does not check this, so it is up to you. Recording or transcribing people in a way the law does not allow is against the <a href="/wren/terms">terms of use</a>.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Privacy and terms</h2>
+                <p>The <a href="/wren/privacy">privacy policy</a> and <a href="/wren/terms">terms of use</a> explain the details. In short, your audio and your transcripts stay on your phone.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-inner" style="column-gap: 24px">
+                <p>&copy; 2026 Top 7 Systems. Android and Google Play are trademarks of Google LLC. OpenAI and Whisper are trademarks of OpenAI. Wren is not made by or connected with OpenAI.</p>
+                <a href="mailto:support@top7systems.net">support@top7systems.net</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
