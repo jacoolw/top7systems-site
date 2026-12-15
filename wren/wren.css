@@ -78,11 +78,13 @@ p { margin: 0; }
 .more { color: var(--ink); font-weight: 600; text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--hair); }
 .more:hover { border-bottom-color: var(--ink); }
 
-/* The "coming soon" mark: a ruled label, not a button, so nobody mistakes it for a link. */
-.soon { display: inline-flex; align-items: center; gap: 14px; padding: 12px 20px 12px 16px; border: 1.5px solid var(--ink); border-radius: 10px; color: var(--ink); line-height: 1.25; }
-.soon .light { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--signal); }
-.soon small { display: block; font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--wren); }
-.soon span span { display: block; font-weight: 600; font-size: 1.0625rem; }
+/* The Google Play button: ink filled, two lines like the store badges, wren on hover. */
+.play { display: inline-flex; align-items: center; gap: 14px; padding: 12px 22px 12px 18px; border-radius: 10px; background: var(--ink); color: var(--paper); line-height: 1.25; text-decoration: none; transition: background-color .15s, color .15s; }
+.play:hover { background: var(--wren); color: var(--on-wren); }
+.play:focus-visible { outline: 3px solid var(--wren); outline-offset: 3px; }
+.play svg { flex: none; width: 18px; height: 20px; }
+.play small { display: block; font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.play span span { display: block; font-weight: 600; font-size: 1.0625rem; }
 
 /* Phones: the screenshots carry the status and navigation bars, so a plain ink bezel is enough. */
 .phone { margin: 0; justify-self: center; width: min(100%, 300px); }
