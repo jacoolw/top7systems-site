@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wren: Sprache zu Text offline für Android | Top 7 Systems</title>
-    <meta name="description" content="Wren wandelt Aufnahmen, Sprachnachrichten und Videos direkt auf Ihrem Android-Smartphone in Text um, auch ohne Internet. Audio und Transkripte bleiben auf dem Gerät. Kein Konto, kein Abo.">
-    <meta name="keywords" content="Sprache zu Text offline, Sprache in Text umwandeln, Audio in Text umwandeln, Audio transkribieren, Sprachnachricht in Text umwandeln, Video in Text, Transkription App Android, Spracherkennung offline, Untertitel SRT, ohne Abo">
+    <title>Wren: Sprache zu Text offline für iPhone, iPad und Android | Top 7 Systems</title>
+    <meta name="description" content="Wren wandelt Aufnahmen, Sprachnachrichten und Videos direkt auf Ihrem iPhone, iPad oder Android-Smartphone in Text um, auch ohne Internet. Audio und Transkripte bleiben auf dem Gerät. Kein Konto, kein Abo.">
+    <meta name="keywords" content="Sprache zu Text offline, Sprache in Text umwandeln, Audio in Text umwandeln, Audio transkribieren, Sprachnachricht in Text umwandeln, Video in Text, Transkription App Android, Spracherkennung offline, Untertitel SRT, Transkription App iPhone, Transkription App iPad, ohne Abo">
     <link rel="canonical" href="https://top7systems.net/wren/de/">
     <!-- One line per language version, the same list on every version. Listed here: the versions that existed when this
          page was written (en, pt, es, de). hreflang "pt" follows the Portuguese page. Add fr (and any other) when it lands. -->
@@ -17,25 +17,58 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Top 7 Systems">
     <meta property="og:url" content="https://top7systems.net/wren/de/">
-    <meta property="og:title" content="Wren: Sprache zu Text offline für Android">
-    <meta property="og:description" content="Aufnahmen, Sprachnachrichten und Videos werden direkt auf Ihrem Smartphone zu Text. Audio und Transkripte bleiben dort. Jetzt bei Google Play.">
-    <!-- The share image still carries English text. A German version can replace it later. -->
+    <meta property="og:title" content="Wren: Sprache zu Text offline für iPhone, iPad und Android">
+    <meta property="og:description" content="Aufnahmen, Sprachnachrichten und Videos werden direkt auf Ihrem iPhone, iPad oder Android-Smartphone zu Text. Audio und Transkripte bleiben dort.">
+    <!-- The share image still carries English text, and reads "Offline speech to text for Android", so its alt text below
+         says Android too. Replace the picture (and the alt) with one that names iPhone and iPad as well, and a German
+         version, when there is one. -->
     <meta property="og:image" content="https://top7systems.net/wren/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Wren, Offline-App für Sprache zu Text auf Android, von Top 7 Systems">
     <meta property="og:locale" content="de_DE">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Wren: Sprache zu Text offline für Android">
-    <meta name="twitter:description" content="Aufnahmen, Sprachnachrichten und Videos werden direkt auf Ihrem Smartphone zu Text. Audio und Transkripte bleiben dort.">
+    <meta name="twitter:title" content="Wren: Sprache zu Text offline für iPhone, iPad und Android">
+    <meta name="twitter:description" content="Aufnahmen, Sprachnachrichten und Videos werden direkt auf Ihrem iPhone, iPad oder Android-Smartphone zu Text. Audio und Transkripte bleiben dort.">
     <meta name="twitter:image" content="https://top7systems.net/wren/og-image.jpg">
     <meta name="theme-color" content="#F6F1E8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+    <script>
+        // Android visitors see Google Play first and the Android screenshots; everyone else sees the App Store
+        // first and the iPhone screenshots. The markup holds the iPhone set, so without script that is what shows.
+        // This sits above the stylesheets so it runs at once, and fetches only the hero screenshot this visitor
+        // will see (the hero <img> has no src in the markup; a <noscript> copy covers no script).
+        // Both sets are 540 x 1170: shots/ios/ for iPhone, shots/ for Android, with the same file names.
+        (function () {
+            var android = /Android/i.test(navigator.userAgent || '');
+            if (android) { document.documentElement.classList.add('ua-android'); }
+            var saved = null;
+            try { saved = sessionStorage.getItem('wren-shots'); } catch (e) {}
+            var platform = saved === 'ios' || saved === 'android' ? saved : (android ? 'android' : 'ios');
+            function src(shot, platform) { return (platform === 'ios' ? '/wren/shots/ios/' : '/wren/shots/') + shot + '.png'; }
+            window.wrenShots = {
+                platform: platform,
+                src: src,
+                // Points one screenshot at the iPhone or the Android set, with the alt text for that set.
+                set: function (img, platform) {
+                    if (!img.dataset.altIos) { img.dataset.altIos = img.alt; }
+                    img.alt = platform === 'ios' ? img.dataset.altIos : img.dataset.altAndroid;
+                    var to = src(img.dataset.shot, platform);
+                    if (img.getAttribute('src') !== to) { img.src = to; }
+                }
+            };
+            var hero = document.createElement('link');
+            hero.rel = 'preload';
+            hero.as = 'image';
+            hero.setAttribute('fetchpriority', 'high');
+            hero.href = src('live', platform);
+            document.head.appendChild(hero);
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/wren/wren.css">
-    <link rel="preload" as="image" href="/wren/shots/live.png" fetchpriority="high">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -59,6 +92,27 @@
     </script>
     <!-- "name" is the approved English Play title. A German Play title ("Sprache zu Text Offline: Wren" is the draft)
          still needs a native check and Jaco's yes, so it is not used anywhere on this page. -->
+    <!-- App Store launch (idAPP_STORE_ID): uncomment this block and put the real App Store id in downloadUrl.
+         "name" is the App Store listing's name (AppStore/AppStoreMetadata.md in the iOS project); check it still matches.
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Offline Speech to Text: Wren",
+      "alternateName": "Wren",
+      "operatingSystem": "iOS 17 oder neuer, iPadOS 17 oder neuer",
+      "applicationCategory": "BusinessApplication",
+      "downloadUrl": "https://apps.apple.com/app/idAPP_STORE_ID",
+      "url": "https://top7systems.net/wren/de/",
+      "image": "https://top7systems.net/wren/icon.png",
+      "inLanguage": "de",
+      "description": "Eine App für iPhone und iPad, die Aufnahmen, Sprachnachrichten und Videos direkt auf dem Gerät in Text umwandelt, auch ohne Internet. Audio und Transkripte bleiben auf dem Gerät. Export als Text, mit Pro auch als Untertitel im Format SRT und WebVTT. Kein Konto, kein Abo.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "publisher": {"@type": "Organization", "name": "Top 7 Systems", "url": "https://top7systems.net/"},
+      "author": {"@type": "Organization", "name": "Top 7 Systems", "url": "https://top7systems.net/"}
+    }
+    </script>
+    -->
 </head>
 <body>
     <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -82,9 +136,9 @@
         <section class="hero" aria-labelledby="hero-title">
             <div class="wrap">
                 <div>
-                    <p class="kicker">Sprache zu Text, offline auf Android</p>
+                    <p class="kicker">Sprache zu Text, offline auf iPhone, iPad und Android</p>
                     <h1 id="hero-title">Gesagt, <em>geschrieben.</em></h1>
-                    <p class="lead">Nehmen Sie eine Besprechung, eine Vorlesung oder eine Sprachnotiz auf, oder importieren Sie eine Sprachnachricht oder ein Video. Wren macht daraus Text, direkt auf Ihrem Smartphone und auch ohne Internet. Audio und Transkripte werden nie hochgeladen, und ein Konto brauchen Sie nicht.</p>
+                    <p class="lead">Nehmen Sie eine Besprechung, eine Vorlesung oder eine Sprachnotiz auf, oder importieren Sie eine Sprachnachricht oder ein Video. Wren macht daraus Text, direkt auf Ihrem iPhone, iPad oder Android-Smartphone und auch ohne Internet. Audio und Transkripte werden nie hochgeladen, und ein Konto brauchen Sie nicht.</p>
                     <svg class="scribe" viewBox="0 0 500 72" width="500" height="72" aria-hidden="true" focusable="false">
                         <g fill="currentColor"><rect x="2" y="31" width="4" height="10" rx="2" opacity="0.35"/><rect x="10" y="14" width="4" height="44" rx="2" opacity="0.37"/><rect x="18" y="22" width="4" height="28" rx="2" opacity="0.39"/><rect x="26" y="17" width="4" height="38" rx="2" opacity="0.42"/><rect x="34" y="30" width="4" height="12" rx="2" opacity="0.44"/><rect x="42" y="17" width="4" height="38" rx="2" opacity="0.46"/><rect x="50" y="30.5" width="4" height="11" rx="2" opacity="0.48"/><rect x="58" y="31" width="4" height="10" rx="2" opacity="0.51"/><rect x="66" y="23" width="4" height="26" rx="2" opacity="0.53"/><rect x="74" y="12.5" width="4" height="47" rx="2" opacity="0.55"/><rect x="82" y="28" width="4" height="16" rx="2" opacity="0.57"/><rect x="90" y="22" width="4" height="28" rx="2" opacity="0.60"/><rect x="98" y="18" width="4" height="36" rx="2" opacity="0.62"/><rect x="106" y="9" width="4" height="54" rx="2" opacity="0.64"/><rect x="114" y="30" width="4" height="12" rx="2" opacity="0.66"/><rect x="122" y="23.5" width="4" height="25" rx="2" opacity="0.69"/><rect x="130" y="25.5" width="4" height="21" rx="2" opacity="0.71"/><rect x="138" y="19" width="4" height="34" rx="2" opacity="0.73"/><rect x="146" y="23" width="4" height="26" rx="2" opacity="0.75"/><rect x="154" y="19.5" width="4" height="33" rx="2" opacity="0.78"/><rect x="162" y="30" width="4" height="12" rx="2" opacity="0.80"/><rect x="170" y="30" width="4" height="12" rx="2" opacity="0.82"/><rect x="178" y="13.5" width="4" height="45" rx="2" opacity="0.84"/><rect x="186" y="11" width="4" height="50" rx="2" opacity="0.87"/><rect x="194" y="30.5" width="4" height="11" rx="2" opacity="0.89"/><rect x="202" y="31" width="4" height="10" rx="2" opacity="0.91"/><rect x="210" y="16.5" width="4" height="39" rx="2" opacity="0.93"/><rect x="218" y="14" width="4" height="44" rx="2" opacity="0.96"/><rect x="226" y="27" width="4" height="18" rx="2" opacity="0.98"/><rect x="234" y="30" width="4" height="12" rx="2"/></g>
                         <path class="cur" d="M252 8V64" stroke-width="2.5" stroke-linecap="round"/>
@@ -93,14 +147,18 @@
                         <rect class="caret" x="384" y="43" width="3" height="18" rx="1.5"/>
                     </svg>
                     <div class="actions">
+                        <!-- App Store launch (idAPP_STORE_ID): not live on the App Store yet. When it is, replace the "soon" mark below with this button:
+                             <a class="play" href="https://apps.apple.com/app/idAPP_STORE_ID" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" fill="currentColor"/></svg><span><small>Laden im</small> <span>App Store</span></span></a> -->
+                        <p class="soon"><span class="light" aria-hidden="true"></span><span><small>Bald</small><span>im App Store</span></span></p>
                         <a class="play" href="https://play.google.com/store/apps/details?id=net.top7systems.speechtotext" target="_blank" rel="noopener"><svg viewBox="0 0 18 20" aria-hidden="true" focusable="false"><path d="M2 1.6v16.8L16.6 10z" fill="currentColor"/></svg><span><small>Jetzt bei</small> <span>Google Play</span></span></a>
                         <a class="more" href="#how">So funktioniert’s</a>
                     </div>
                     <p class="fine"><b>Kostenlos nutzbar.</b> Von jeder Aufnahme und jeder Datei transkribiert Wren die ersten 15 Minuten kostenlos. Mit Pro, einem Einmalkauf, transkribiert Wren auch den Rest und längere Dateien. Kein Abo, keine Werbung.</p>
                 </div>
-                <!-- SLOT shots/live.png: the live view part way through, light theme -->
+                <!-- SLOT shots/ios/live.png and shots/live.png: the live view part way through, light theme -->
                 <figure class="phone">
-                    <img src="/wren/shots/live.png" width="540" height="1170" fetchpriority="high" alt="Wren transkribiert eine Aufnahme auf einem Android-Smartphone: oben eine Wellenform mit einer Markierung an der Stelle, bis zu der Wren gekommen ist, darunter die bisher erkannten Wörter, unten der Fortschritt und die verbleibende Zeit.">
+                    <img id="hero-shot" data-shot="live" width="540" height="1170" fetchpriority="high" alt="Wren transkribiert eine Aufnahme auf einem iPhone: oben eine Wellenform mit einer Markierung an der Stelle, bis zu der Wren gekommen ist, darunter die bisher erkannten Wörter." data-alt-android="Wren transkribiert eine Aufnahme auf einem Android-Smartphone: oben eine Wellenform mit einer Markierung an der Stelle, bis zu der Wren gekommen ist, darunter die bisher erkannten Wörter, unten der Fortschritt und die verbleibende Zeit."><noscript><img src="/wren/shots/ios/live.png" width="540" height="1170" alt="Wren transkribiert eine Aufnahme auf einem iPhone: oben eine Wellenform mit einer Markierung an der Stelle, bis zu der Wren gekommen ist, darunter die bisher erkannten Wörter."></noscript>
+                    <script>if (window.wrenShots) { wrenShots.set(document.getElementById('hero-shot'), wrenShots.platform); }</script>
                     <figcaption>Die Wörter erscheinen, sobald Wren sie erkannt hat.</figcaption>
                 </figure>
             </div>
@@ -109,7 +167,7 @@
         <div class="facts">
             <div class="wrap">
                 <ul>
-                    <li><b>Offline</b><span>Die Transkription läuft auf Ihrem Smartphone, auch im Flugmodus.</span></li>
+                    <li><b>Offline</b><span>Die Transkription läuft auf Ihrem eigenen Smartphone oder iPad, auch im Flugmodus.</span></li>
                     <li><b>Kein Konto</b><span>Keine Anmeldung, keine Werbung.</span></li>
                     <li><b>99 Sprachen</b><span>Automatisch erkannt oder von Ihnen gewählt.</span></li>
                     <li><b>Einmal zahlen</b><span>Pro ist ein Einmalkauf, kein Abo.</span></li>
@@ -121,8 +179,13 @@
             <div class="wrap">
                 <div class="head">
                     <p class="kicker">So funktioniert’s</p>
-                    <h2 id="how-title">Drei Schritte, alles auf dem Smartphone.</h2>
+                    <h2 id="how-title">Drei Schritte, alles auf dem Gerät.</h2>
                     <p>Für Besprechungen, Vorlesungen, Interviews, Sprachnachrichten und Videos: für alles, was Sie aufgenommen haben und nachlesen, durchsuchen oder zitieren möchten.</p>
+                    <!-- Swaps every screenshot on the page; shown by the script at the end of the page. -->
+                    <div class="seg" role="group" aria-label="Screenshots anzeigen für" hidden>
+                        <button type="button" data-platform="ios" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>iPhone</button>
+                        <button type="button" data-platform="android" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.27-.86-.31-.16-.69-.04-.86.27l-1.87 3.23C14.83 8.35 13.02 8 11.99 8c-1.02 0-2.84.35-4.45.94L5.67 5.71c-.16-.31-.54-.43-.86-.27-.31.16-.43.55-.27.86l1.84 3.18C2.92 11.07 1 14.12 1 17.5h22c0-3.38-1.92-6.43-5.4-8.02zM7 15.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm10 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>Android</button>
+                    </div>
                 </div>
                 <div class="rail" role="region" aria-label="Die drei Schritte" tabindex="0">
                     <ol class="steps">
@@ -130,33 +193,33 @@
                             <span class="n" aria-hidden="true">1</span>
                             <h3>Aufnehmen</h3>
                             <p>Tippen Sie auf Record, um eine Besprechung, eine Vorlesung oder eine Sprachnotiz aufzunehmen. Pausieren Sie, wann immer Sie möchten. Auch bei ausgeschaltetem Bildschirm nimmt Wren weiter auf.</p>
-                            <!-- SLOT shots/record.png: the record screen while recording -->
-                            <figure class="phone"><img src="/wren/shots/record.png" width="540" height="1170" loading="lazy" decoding="async" alt="Der Aufnahmebildschirm: eine große Zeitanzeige, der Pegel als bewegte Linie und die Schaltflächen „Discard“, „Stop and transcribe“ und „Pause“."></figure>
+                            <!-- SLOT shots/ios/record.png and shots/record.png: the record screen while recording -->
+                            <figure class="phone"><img data-shot="record" src="/wren/shots/ios/record.png" width="540" height="1170" loading="lazy" decoding="async" alt="Der Aufnahmebildschirm auf dem iPhone während einer Aufnahme: eine große Zeitanzeige, der Pegel und die Schaltflächen zum Verwerfen, Pausieren oder Beenden und Transkribieren." data-alt-android="Der Aufnahmebildschirm: eine große Zeitanzeige, der Pegel als bewegte Linie und die Schaltflächen „Discard“, „Stop and transcribe“ und „Pause“."></figure>
                         </li>
                         <li class="step">
                             <span class="n" aria-hidden="true">2</span>
                             <h3>Oder importieren</h3>
-                            <p>Wählen Sie eine Audio- oder Videodatei, oder teilen Sie eine Sprachnachricht aus WhatsApp, Ihrer Aufnahme-App oder der Dateien-App mit Wren. Bei einem Video nutzt Wren die Tonspur.</p>
-                            <!-- SLOT shots/home.png: the list of transcripts with search, Import and Record -->
-                            <figure class="phone"><img src="/wren/shots/home.png" width="540" height="1170" loading="lazy" decoding="async" alt="Die Liste der Transkripte in Wren, oben ein Suchfeld, unten die Schaltflächen „Import“ und „Record“."></figure>
+                            <p>Wählen Sie eine Audio- oder Videodatei, oder senden Sie eine aus einer anderen App an Wren: auf iPhone und iPad über deren Teilen-Menü, auf Android aus WhatsApp, Ihrer Aufnahme-App oder der Dateien-App. Bei einem Video nutzt Wren die Tonspur.</p>
+                            <!-- SLOT shots/ios/home.png and shots/home.png: the list of transcripts with search, Import and Record -->
+                            <figure class="phone"><img data-shot="home" src="/wren/shots/ios/home.png" width="540" height="1170" loading="lazy" decoding="async" alt="Die Liste der Transkripte in Wren auf dem iPhone, mit Suche und den Schaltflächen „Import“ und „Record“." data-alt-android="Die Liste der Transkripte in Wren, oben ein Suchfeld, unten die Schaltflächen „Import“ und „Record“."></figure>
                         </li>
                         <li class="step">
                             <span class="n" aria-hidden="true">3</span>
                             <h3>Lesen und teilen</h3>
                             <p>Sehen Sie zu, wie die Wörter erscheinen. Danach können Sie suchen, Wörter korrigieren, den Text kopieren oder teilen oder als Datei exportieren.</p>
-                            <!-- SLOT shots/transcript.png: a finished transcript in the reader -->
-                            <figure class="phone"><img src="/wren/shots/transcript.png" width="540" height="1170" loading="lazy" decoding="async" alt="Ein fertiges Transkript in großer Schrift, über jedem Absatz seine Zeitangabe, unten eine Wiedergabeleiste und die Schaltflächen „Copy“, „Share“ und „Export“."></figure>
+                            <!-- SLOT shots/ios/transcript.png and shots/transcript.png: a finished transcript in the reader -->
+                            <figure class="phone"><img data-shot="transcript" src="/wren/shots/ios/transcript.png" width="540" height="1170" loading="lazy" decoding="async" alt="Ein fertiges Transkript auf dem iPhone in großer Schrift, über jedem Absatz seine Zeitangabe, mit einer Wiedergabeleiste und Schaltflächen zum Kopieren, Teilen und Exportieren." data-alt-android="Ein fertiges Transkript in großer Schrift, über jedem Absatz seine Zeitangabe, unten eine Wiedergabeleiste und die Schaltflächen „Copy“, „Share“ und „Export“."></figure>
                         </li>
                     </ol>
                 </div>
-                <p class="note"><b>Wie lange es dauert.</b> Auf einem Smartphone der Mittelklasse braucht Standard für eine Stunde Audio etwa 25 Minuten, und die ersten Wörter erscheinen nach weniger als einer Minute. Mit einer Benachrichtigung läuft die Transkription auch bei ausgeschaltetem Bildschirm weiter, und Sie können die App verlassen und später zurückkehren.</p>
+                <p class="note"><b>Wie lange es dauert.</b> Auf einem iPhone 16 braucht Standard für die Aufnahme einer 10-minütigen Besprechung etwa 22 Sekunden, ältere iPhones brauchen länger. Auf einem Android-Smartphone der Mittelklasse braucht Standard für eine Stunde Audio etwa 25 Minuten, und die ersten Wörter erscheinen nach weniger als einer Minute. Die Aufnahme läuft auch bei ausgeschaltetem Bildschirm weiter. Die Transkription ebenfalls, auf Android und ab iOS 26 (auf iPhone und iPad langsamer, solange Wren nicht im Vordergrund ist), Sie können die App also verlassen und später zurückkehren. Unter iOS 17 bis 25 lassen Sie Wren geöffnet, bis der Text fertig ist.</p>
             </div>
         </section>
 
         <section class="sec low" aria-labelledby="read-title">
             <div class="wrap split">
-                <!-- SLOT shots/part.png: a chosen sentence with Play, Copy and Edit, the player running -->
-                <figure class="phone"><img src="/wren/shots/part.png" width="540" height="1170" loading="lazy" decoding="async" alt="Ein Transkript mit einer Zeitangabe über jedem Absatz. Ein Satz ist ausgewählt und wird abgespielt, darunter „Play“, „Copy“ und „Edit“, unten die Wiedergabeleiste."></figure>
+                <!-- SLOT shots/ios/part.png and shots/part.png: a chosen sentence with Play, Copy and Edit, the player running -->
+                <figure class="phone"><img data-shot="part" src="/wren/shots/ios/part.png" width="540" height="1170" loading="lazy" decoding="async" alt="Ein Transkript auf dem iPhone mit einer Zeitangabe über jedem Absatz. Ein Satz ist ausgewählt und wird abgespielt, mit der Wahl, ihn abzuspielen, zu kopieren oder zu korrigieren." data-alt-android="Ein Transkript mit einer Zeitangabe über jedem Absatz. Ein Satz ist ausgewählt und wird abgespielt, darunter „Play“, „Copy“ und „Edit“, unten die Wiedergabeleiste."></figure>
                 <div>
                     <p class="kicker">Die Leseansicht</p>
                     <h2 id="read-title">Lesen, prüfen, <em>weiterverwenden.</em></h2>
@@ -166,9 +229,9 @@
                         <li><b>Auf einen Satz tippen</b>, um ihn in der Aufnahme anzuhören oder ein Wort zu korrigieren. Ihre Korrekturen bleiben erhalten.</li>
                         <li><b>Einen Namen überall korrigieren</b>: Suchen Sie ihn im Transkript und ersetzen Sie alle Treffer in einem Schritt, mit „Undo“ zum Rückgängigmachen.</li>
                         <li><b>Den ganzen Text kopieren, teilen</b> oder als Textdatei exportieren. Mit Pro auch als Untertitel im Format SRT oder WebVTT.</li>
-                        <li><b>Einzelne Passagen kopieren</b>: Tippen Sie auf einen Satz und wählen Sie „Copy“, oder halten Sie den Text gedrückt, um beliebige Wörter zu markieren.</li>
+                        <li><b>Einzelne Passagen kopieren</b>: Tippen Sie auf einen Satz und wählen Sie „Copy“. Auf Android können Sie den Text auch gedrückt halten, um beliebige Wörter zu markieren.</li>
                         <li><b>Das Audio selbst speichern oder teilen</b>, kostenlos: eine Aufnahme als M4A-Datei, eine importierte Datei so, wie sie kam.</li>
-                        <li><b>Auch importierte Sprachnachrichten lassen sich abspielen</b>, auf Wunsch langsamer oder schneller (0,75× bis 2×), und der Bildschirm bleibt an, solange Sie zuhören.</li>
+                        <li><b>Auch importierte Sprachnachrichten lassen sich abspielen</b>, auf Wunsch langsamer oder schneller (0,75× bis 2×). Auf Android bleibt der Bildschirm an, solange Sie zuhören.</li>
                         <li><b>Falsche Sprache erkannt?</b> Ändern Sie sie direkt im Transkript, auch mitten in der Transkription, und Wren transkribiert neu, ohne dass sich Ihre Einstellungen ändern.</li>
                     </ul>
                 </div>
@@ -177,15 +240,15 @@
 
         <section class="sec night" id="private" aria-labelledby="private-title">
             <div class="wrap split flip">
-                <!-- SLOT shots/night.png: the live view in the dark theme -->
-                <figure class="phone"><img src="/wren/shots/night.png" width="540" height="1170" loading="lazy" decoding="async" alt="Wren im dunklen Design beim Transkribieren einer Aufnahme, oben die Wellenform mit der Markierung, darunter der Text."></figure>
+                <!-- SLOT shots/ios/night.png and shots/night.png: the live view in the dark theme -->
+                <figure class="phone"><img data-shot="night" src="/wren/shots/ios/night.png" width="540" height="1170" loading="lazy" decoding="async" alt="Wren auf dem iPhone im dunklen Design beim Transkribieren einer Aufnahme, oben die Wellenform mit der Markierung, darunter der Text." data-alt-android="Wren im dunklen Design beim Transkribieren einer Aufnahme, oben die Wellenform mit der Markierung, darunter der Text."></figure>
                 <div>
                     <p class="kicker">Datenschutz</p>
-                    <h2 id="private-title">Audio und Text bleiben <em>auf Ihrem&nbsp;Smartphone.</em></h2>
-                    <p class="lead">Die Umwandlung in Text geschieht auf dem Smartphone selbst, mit dem Whisper-Modell von OpenAI, das in whisper.cpp läuft. Nichts, was Sie aufnehmen oder importieren, wird hochgeladen, und es gibt kein Konto. Auf keinem Server liegt also etwas von Ihnen, das verloren gehen könnte.</p>
+                    <h2 id="private-title">Audio und Text bleiben <em>auf Ihrem&nbsp;Gerät.</em></h2>
+                    <p class="lead">Die Umwandlung in Text geschieht auf dem Gerät selbst, mit dem Whisper-Modell von OpenAI, das in whisper.cpp läuft. Nichts, was Sie aufnehmen oder importieren, wird hochgeladen, und es gibt kein Konto. Auf keinem Server liegt also etwas von Ihnen, das verloren gehen könnte.</p>
                     <div class="ledger">
                         <div>
-                            <h3>Bleibt auf Ihrem Smartphone</h3>
+                            <h3>Bleibt auf Ihrem Gerät</h3>
                             <ul class="ruled">
                                 <li>Ihre Aufnahmen und importierten Dateien</li>
                                 <li>Ihre Transkripte und Ihre Korrekturen</li>
@@ -193,15 +256,15 @@
                             </ul>
                         </div>
                         <div>
-                            <h3>Was über Google Play läuft</h3>
+                            <h3>Was andere übernehmen</h3>
                             <ul class="ruled">
-                                <li>Der Kauf von Pro, mit Ihrem Google-Konto</li>
-                                <li>Der Download von Accurate, wenn Sie dieses Modell einschalten</li>
-                                <li>Ein kurzer Nutzungsbericht von Googles Bibliothek für In-App-Käufe: Gerätemodell, Android-Version, Sprach- und Regions&shy;einstellungen und Netzwerktyp. Niemals Audio oder Text.</li>
+                                <li>Der Kauf von Pro: im App Store mit Ihrem Apple Account oder bei Google Play mit Ihrem Google-Konto</li>
+                                <li>Der Download von Accurate: auf iPhone und iPad von Hugging Face, auf Android über Google Play. Hinaus geht nur die Download-Anfrage, niemals Audio oder Text.</li>
+                                <li>Nur auf Android ein kurzer Nutzungsbericht von Googles Bibliothek für In-App-Käufe: Gerätemodell, Android-Version, Sprach- und Regions&shy;einstellungen und Netzwerktyp. Niemals Audio oder Text.</li>
                             </ul>
                         </div>
                     </div>
-                    <p class="note">Ihre Texte verlassen das Smartphone nur, wenn Sie sie selbst kopieren, teilen oder exportieren. Alle Einzelheiten stehen in der <a href="/wren/de/privacy">Datenschutzerklärung</a>.</p>
+                    <p class="note">Auf iPhone und iPad erfasst Wren überhaupt keine Daten. Ihre Texte verlassen das Gerät nur, wenn Sie sie selbst kopieren, teilen oder exportieren, oder auf iPhone und iPad als Teil Ihres eigenen Geräte-Backups, etwa in iCloud-Backup. Alle Einzelheiten stehen in der <a href="/wren/de/privacy">Datenschutzerklärung</a>.</p>
                 </div>
             </div>
         </section>
@@ -211,14 +274,15 @@
                 <div class="head">
                     <p class="kicker">Zwei Qualitätsstufen</p>
                     <h2 id="models-title">Standard oder <em>Accurate.</em></h2>
-                    <p>Beide Modelle laufen auf dem Smartphone und verstehen 99 Sprachen, Deutsch eingeschlossen. Sie wählen eines in den Einstellungen und können jederzeit wechseln.</p>
+                    <p>Beide Modelle laufen auf dem Gerät und verstehen 99 Sprachen, Deutsch eingeschlossen. Sie wählen eines in den Einstellungen und können jederzeit wechseln.</p>
                 </div>
                 <div class="duo">
                     <div class="card chosen">
                         <h3><span class="radio" aria-hidden="true"></span>Standard</h3>
-                        <p class="sub">Schnell und schon auf Ihrem Smartphone.</p>
+                        <p class="sub">Schnell und schon auf Ihrem Gerät.</p>
                         <dl class="spec">
-                            <div><dt>Eine Stunde Audio</dt><dd>Etwa 25 Minuten</dd></div>
+                            <div><dt>10 Minuten, auf einem iPhone 16</dt><dd>Etwa 22 Sekunden</dd></div>
+                            <div><dt>Eine Stunde, auf einem Android-Smartphone der Mittelklasse</dt><dd>Etwa 25 Minuten</dd></div>
                             <div><dt>Download</dt><dd>Keiner, in Wren enthalten</dd></div>
                             <div><dt>Fehler in unserem Deutsch-Test</dt><dd>Etwa doppelt so viele wie Accurate</dd></div>
                             <div><dt>Preis</dt><dd>Kostenlos</dd></div>
@@ -228,14 +292,15 @@
                         <h3><span class="radio" aria-hidden="true"></span>Accurate <span class="tag">Pro</span></h3>
                         <p class="sub">Weniger Fehler, dafür langsamer.</p>
                         <dl class="spec">
-                            <div><dt>Eine Stunde Audio</dt><dd>Etwa anderthalb Stunden</dd></div>
-                            <div><dt>Download</dt><dd>190 MB über Google Play</dd></div>
+                            <div><dt>10 Minuten, auf einem iPhone 16</dt><dd>Etwa 43 Sekunden</dd></div>
+                            <div><dt>Eine Stunde, auf einem Android-Smartphone der Mittelklasse</dt><dd>Etwa anderthalb Stunden</dd></div>
+                            <div><dt>Download</dt><dd>Etwa 190 MB, einmalig</dd></div>
                             <div><dt>Fehler in unserem Deutsch-Test</dt><dd>Etwa halb so viele wie Standard</dd></div>
                             <div><dt>Preis</dt><dd>Teil von Pro</dd></div>
                         </dl>
                     </div>
                 </div>
-                <p class="note">Die Zeiten gelten für ein Smartphone der Mittelklasse. In unseren Tests machte Accurate bei deutschen Sätzen etwa halb so viele Fehler wie Standard und in den anderen gemessenen Sprachen mindestens ein Drittel weniger. Mit Hintergrundgeräuschen machten beide Modelle deutlich mehr Fehler, im Deutschen besonders viele. Nehmen Sie deshalb möglichst nah am Sprecher und in ruhiger Umgebung auf. Die Zahlen finden Sie auf der <a href="/wren/de/support#accuracy">Hilfeseite</a>.</p>
+                <p class="note">Die iPhone-Zeiten gelten für die Aufnahme einer 10-minütigen Besprechung auf einem iPhone 16 mit iOS 27, wo Accurate den Grafikchip des iPhone nutzt. Ältere iPhones brauchen länger. Die Android-Zeiten gelten für ein Smartphone der Mittelklasse. Auf iPhone und iPad kommt das Modell Accurate von Hugging Face, und Wren prüft es vor der Nutzung anhand eines festen SHA-256-Fingerabdrucks. Auf Android kommt es über Google Play. In unseren Tests machte Accurate bei deutschen Sätzen etwa halb so viele Fehler wie Standard und in den anderen gemessenen Sprachen mindestens ein Drittel weniger. Mit Hintergrundgeräuschen machten beide Modelle deutlich mehr Fehler, im Deutschen besonders viele. Nehmen Sie deshalb möglichst nah am Sprecher und in ruhiger Umgebung auf. Die Zahlen finden Sie auf der <a href="/wren/de/support#accuracy">Hilfeseite</a>.</p>
             </div>
         </section>
 
@@ -244,9 +309,9 @@
                 <div class="head">
                     <p class="kicker">Kostenlos und Pro</p>
                     <h2 id="price-title">Kostenlos loslegen. Für mehr <em>einmal&nbsp;zahlen.</em></h2>
-                    <p>Pro wird Ihnen erst angeboten, wenn Sie zu einer Pro-Funktion greifen, nie schon beim Öffnen der App. Google Play zeigt Ihnen den Preis in Ihrer Währung.</p>
+                    <p>Pro wird Ihnen erst angeboten, wenn Sie zu einer Pro-Funktion greifen, nie schon beim Öffnen der App. Der App Store und Google Play zeigen Ihnen den Preis in Ihrer Währung, bevor Sie bezahlen.</p>
                 </div>
-                <!-- Pro is US$6.99 (approved 12 Dec 2026). The number is left out of the visible text on purpose: Play shows each country its own price. -->
+                <!-- Pro is US$6.99 in the US on both stores (approved 12 Dec 2026). The number is left out of the visible text on purpose: each store shows each country its own price. -->
                 <div class="duo">
                     <div class="card plan">
                         <h3>Kostenlos</h3>
@@ -262,7 +327,7 @@
                     </div>
                     <div class="card plan night">
                         <h3>Pro</h3>
-                        <p class="sub">Ein Einmalkauf, der Ihnen bleibt. Kein Abo.</p>
+                        <p class="sub">Ein Einmalkauf, der Ihnen bleibt. Kein Abo. Im App Store funktioniert er mit der Familienfreigabe.</p>
                         <ul class="ruled">
                             <li>Aufnahmen und Dateien jeder Länge. Bei einer langen Datei, die Sie kostenlos begonnen haben, macht Wren ab Minute 15 weiter und hängt den Rest an Ihren Text an.</li>
                             <li>Das Modell Accurate, für weniger Fehler</li>
@@ -289,7 +354,7 @@
                     <div><dt>Text erst nach der Aufnahme</dt><dd>Wren nimmt zuerst auf und transkribiert, sobald Sie auf „Stop and transcribe“ tippen. Während der Aufnahme erscheinen noch keine Wörter.</dd></div>
                     <div><dt>Keine Sprechererkennung</dt><dd>Der Text erscheint in Absätzen. Wren kennzeichnet nicht, wer was gesagt hat.</dd></div>
                     <div><dt>Wichtiges prüfen</dt><dd>Am besten gelingt klare Sprache nah am Smartphone. Lärm, Abstand, starke Akzente und Durcheinanderreden führen zu mehr Fehlern. Prüfen Sie Namen und Zahlen deshalb anhand der Aufnahme.</dd></div>
-                    <div><dt>Android 10 oder neuer</dt><dd>Wren braucht ein 64-Bit-Android-Smartphone mit Android 10 oder neuer.</dd></div>
+                    <div><dt>iPhone, iPad und Android</dt><dd>Wren braucht ein iPhone oder iPad mit iOS 17 oder neuer, oder ein 64-Bit-Android-Smartphone mit Android 10 oder neuer. Unter iOS 17 bis 25 lassen Sie Wren beim Transkribieren geöffnet: Wenn Sie die App verlassen, pausiert die Transkription, bis Sie zurückkommen.</dd></div>
                     <div><dt>Viele Sprachen, fünf gemessen</dt><dd>Wren versteht 99 Sprachen. Gemessen haben wir Deutsch, Englisch, Spanisch, Portugiesisch und Französisch. Die Zahlen stehen auf der <a href="/wren/de/support#languages">Hilfeseite</a>.</dd></div>
                 </dl>
             </div>
@@ -303,13 +368,14 @@
                 </div>
                 <div class="faq">
                     <details>
-                        <summary>Verlassen Daten mein Smartphone?</summary>
-                        <p>Ihre Aufnahmen, importierten Dateien und Transkripte nie. Wren hat kein Konto und keinen eigenen Server, und die Transkription läuft auf dem Smartphone. Text verlässt es nur, wenn Sie ihn kopieren, teilen oder exportieren.</p>
-                        <p>Kauf und Wiederherstellung von Pro laufen über Google Play. Googles Bibliothek für In-App-Käufe in der App schickt Google außerdem einen kurzen Bericht darüber, wie sie arbeitet: Gerätemodell, Android-Version, Sprach- und Regions&shy;einstellungen und Netzwerktyp, niemals Audio oder Text. Die vollständige Liste steht in der <a href="/wren/de/privacy">Datenschutzerklärung</a>.</p>
+                        <summary>Verlassen Daten mein Gerät?</summary>
+                        <p>Wren selbst sendet Ihre Aufnahmen, importierten Dateien und Transkripte nirgendwohin. Wren hat kein Konto und keinen eigenen Server, und die Transkription läuft auf dem Gerät. Text verlässt es nur, wenn Sie ihn kopieren, teilen oder exportieren. Auf iPhone und iPad sind Ihre Transkripte außerdem, wie andere App-Daten, in Ihrem eigenen Geräte-Backup enthalten, etwa in iCloud-Backup.</p>
+                        <p>Auf iPhone und iPad erfasst Wren keine Daten. Kauf und Wiederherstellung von Pro laufen über den App Store. Das Modell Accurate ist ein einmaliger Download von Hugging Face, das dabei, wie bei jedem Download aus dem Web, die IP-Adresse Ihres Geräts sieht. Nichts über Sie oder Ihre Aufnahmen wird gesendet.</p>
+                        <p>Auf Android laufen Kauf und Wiederherstellung von Pro über Google Play. Googles Bibliothek für In-App-Käufe in der App schickt Google außerdem einen kurzen Bericht darüber, wie sie arbeitet: Gerätemodell, Android-Version, Sprach- und Regions&shy;einstellungen und Netzwerktyp, niemals Audio oder Text. Die vollständige Liste steht in der <a href="/wren/de/privacy">Datenschutzerklärung</a>.</p>
                     </details>
                     <details>
                         <summary>Funktioniert Wren ohne Internet?</summary>
-                        <p>Ja. Aufnehmen und Transkribieren funktionieren beide im Flugmodus. Wren prüft den Pro-Kauf bei Google Play, wenn eine Verbindung besteht, und arbeitet sonst mit dem zuletzt bekannten Stand weiter. Nur der Kauf von Pro und der Download von Accurate brauchen eine Verbindung.</p>
+                        <p>Ja. Aufnehmen und Transkribieren funktionieren beide im Flugmodus. Wren prüft den Pro-Kauf beim App Store oder bei Google Play, wenn eine Verbindung besteht, und arbeitet sonst mit dem zuletzt bekannten Stand weiter. Nur der Kauf von Pro und der Download von Accurate brauchen eine Verbindung.</p>
                     </details>
                     <!-- Not in the English page: the app's interface is English only. -->
                     <details>
@@ -322,7 +388,14 @@
                     </details>
                     <details>
                         <summary>Wie lange dauert es?</summary>
-                        <p>Auf einem Smartphone der Mittelklasse braucht Standard für eine Stunde Audio etwa 25 Minuten, Accurate etwa anderthalb Stunden. Mit Standard erscheinen die ersten Wörter nach weniger als einer Minute, und Wren zeigt laufend an, wie lange es noch dauert. Schnellere Smartphones brauchen weniger Zeit, und wird ein Smartphone sehr warm, kann es langsamer werden.</p>
+                        <p>Auf einem iPhone 16 mit iOS 27 wird die Aufnahme einer 10-minütigen Besprechung mit Standard in etwa 22 Sekunden zu Text, mit Accurate, das den Grafikchip des iPhone nutzt, in etwa 43 Sekunden. Ältere iPhones brauchen länger.</p>
+                        <p>Auf einem Android-Smartphone der Mittelklasse braucht Standard für eine Stunde Audio etwa 25 Minuten, Accurate etwa anderthalb Stunden. Mit Standard erscheinen die ersten Wörter nach weniger als einer Minute, und Wren zeigt laufend an, wie lange es noch dauert. Schnellere Smartphones brauchen weniger Zeit, und wird ein Smartphone sehr warm, kann es langsamer werden.</p>
+                    </details>
+                    <details>
+                        <summary>Kann ich die App während der Transkription verlassen?</summary>
+                        <p>Auf Android ja. Mit einer Benachrichtigung läuft die Transkription auch bei ausgeschaltetem Bildschirm oder in einer anderen App weiter.</p>
+                        <p>Auf iPhone und iPad ab iOS 26 ebenfalls. Die Transkription läuft bei ausgeschaltetem Bildschirm oder in einer anderen App weiter, aber langsamer, weil iOS Apps im Hintergrund weniger Leistung gibt, und eine Mitteilung meldet, wenn der Text fertig ist. Unter iOS 17 bis 25 lassen Sie Wren geöffnet, bis die Transkription fertig ist. Wenn Sie die App verlassen, pausiert sie und macht weiter, sobald Sie zurückkommen.</p>
+                        <p>Die Aufnahme läuft auf beiden auch bei ausgeschaltetem Bildschirm weiter.</p>
                     </details>
                     <details>
                         <summary>Was passiert bei Dateien über 15 Minuten?</summary>
@@ -330,15 +403,22 @@
                     </details>
                     <details>
                         <summary>Welche Dateien kann ich importieren?</summary>
-                        <p>Die meisten Audio- und Videodateien, die Ihr Smartphone abspielen kann: WhatsApp-Sprachnachrichten, Aufnahmen aus Ihrer Aufnahme-App, M4A-, MP3- und WAV-Dateien sowie MP4-Videos. Tippen Sie auf Import, oder teilen Sie eine Datei aus einer anderen App mit Wren.</p>
+                        <p>Audio- und Videodateien. Auf Android die meisten Dateien, die Ihr Smartphone abspielen kann: WhatsApp-Sprachnachrichten, Aufnahmen aus Ihrer Aufnahme-App, M4A-, MP3- und WAV-Dateien sowie MP4-Videos. Tippen Sie auf Import, oder teilen Sie eine Datei aus einer anderen App mit Wren.</p>
+                        <p>Auf iPhone und iPad tippen Sie auf Import und wählen eine Audio- oder Videodatei in der Dateien-App, oder Sie öffnen eine Datei über das Teilen-Menü einer anderen App in Wren. Wenn Sie das Wren-Symbol gedrückt halten, finden Sie außerdem Record und Import.</p>
                     </details>
                     <details>
                         <summary>Ist Wren von OpenAI?</summary>
                         <p>Nein. Wren stammt von Top 7 Systems und nutzt das offene Whisper-Modell von OpenAI über die Software whisper.cpp, beide unter der MIT-Lizenz. Wren wird aber weder von OpenAI entwickelt, noch steht es mit OpenAI in Verbindung.</p>
                     </details>
+                    <!-- App Store launch (idAPP_STORE_ID): replace "bald im App Store." in the answer below with:
+                         im <a href="https://apps.apple.com/app/idAPP_STORE_ID">App Store</a>. -->
                     <details>
-                        <summary>Wo bekomme ich Wren?</summary>
-                        <p>Bei <a href="https://play.google.com/store/apps/details?id=net.top7systems.speechtotext">Google Play</a>, für 64-Bit-Android-Smartphones mit Android 10 oder neuer.</p>
+                        <summary>Auf welchen Geräten läuft Wren, und wo bekomme ich die App?</summary>
+                        <p>iPhone und iPad mit iOS 17 oder neuer, bald im App Store. 64-Bit-Android-Smartphones mit Android 10 oder neuer, bei <a href="https://play.google.com/store/apps/details?id=net.top7systems.speechtotext">Google Play</a>.</p>
+                    </details>
+                    <details>
+                        <summary>Gilt mein Kauf auf iPhone und Android?</summary>
+                        <p>Nein. Ein Kauf gehört zu dem Store, in dem er getätigt wurde. Im App Store gekauft, schaltet Pro Wren auf iPhone und iPad frei, lässt sich auf jedem iPhone oder iPad mit demselben Apple Account wiederherstellen (in den Einstellungen unter „Restore purchase“) und funktioniert mit der Familienfreigabe. Bei Google Play gekauft, schaltet Pro Wren auf Android mit demselben Google-Konto frei.</p>
                     </details>
                 </div>
             </div>
@@ -347,8 +427,14 @@
         <section class="sec night cta" id="get" aria-labelledby="get-title">
             <div class="wrap">
                 <h2 id="get-title">Aus Ihrer nächsten Aufnahme <em>wird&nbsp;Text.</em></h2>
-                <p class="lead">Wren ist jetzt bei Google Play erhältlich, für Android-Smartphones. Kostenlos nutzbar, mit einem optionalen Kauf für alles Weitere.</p>
-                <a class="play" href="https://play.google.com/store/apps/details?id=net.top7systems.speechtotext" target="_blank" rel="noopener"><svg viewBox="0 0 18 20" aria-hidden="true" focusable="false"><path d="M2 1.6v16.8L16.6 10z" fill="currentColor"/></svg><span><small>Jetzt bei</small> <span>Google Play</span></span></a>
+                <!-- App Store launch (idAPP_STORE_ID): replace the first sentence of the paragraph below with:
+                     Wren ist im App Store für iPhone und iPad und bei Google Play für Android-Smartphones erhältlich. -->
+                <p class="lead">Wren ist jetzt bei Google Play für Android-Smartphones erhältlich und bald im App Store für iPhone und iPad. Kostenlos nutzbar, mit einem optionalen Kauf für alles Weitere.</p>
+                <div class="stores">
+                    <!-- App Store launch (idAPP_STORE_ID): replace the "soon" mark below with the App Store button, the same as in the hero at the top of the page. -->
+                    <p class="soon"><span class="light" aria-hidden="true"></span><span><small>Bald</small><span>im App Store</span></span></p>
+                    <a class="play" href="https://play.google.com/store/apps/details?id=net.top7systems.speechtotext" target="_blank" rel="noopener"><svg viewBox="0 0 18 20" aria-hidden="true" focusable="false"><path d="M2 1.6v16.8L16.6 10z" fill="currentColor"/></svg><span><small>Jetzt bei</small> <span>Google Play</span></span></a>
+                </div>
                 <nav class="docs" aria-label="Dokumente zu Wren">
                     <a href="/wren/de/support">Hilfe</a>
                     <a href="/wren/de/privacy">Datenschutzerklärung</a>
@@ -360,7 +446,7 @@
 
     <footer class="foot">
         <div class="wrap">
-            <p>&copy; 2026 <a href="/">Top 7 Systems</a>. Android und Google Play sind Marken der Google LLC. OpenAI und Whisper sind Marken von OpenAI. Wren wird nicht von OpenAI entwickelt und steht in keiner Verbindung zu OpenAI.</p>
+            <p>&copy; 2026 <a href="/">Top 7 Systems</a>. Apple, iPhone, iPad und App Store sind Marken der Apple Inc. Android und Google Play sind Marken der Google LLC. OpenAI und Whisper sind Marken von OpenAI. Wren wird nicht von OpenAI entwickelt und steht in keiner Verbindung zu OpenAI.</p>
             <a href="mailto:support@top7systems.net">support@top7systems.net</a>
             <nav aria-label="Sprachversionen">
                 <ul class="langs">
@@ -372,5 +458,59 @@
             </nav>
         </div>
     </footer>
+
+    <script>
+        // The iPhone | Android switch: one choice swaps every screenshot on the page at once.
+        (function () {
+            var shots = window.wrenShots;
+            var seg = document.querySelector('.seg');
+            if (!shots || !seg) { return; }
+            var buttons = seg.querySelectorAll('[data-platform]');
+            var imgs = document.querySelectorAll('img[data-shot]');
+            var current = shots.platform;
+            var token = 0;
+
+            function press(platform) {
+                buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.platform === platform)); });
+            }
+            function apply(platform) {
+                imgs.forEach(function (img) { shots.set(img, platform); });
+            }
+            function load(src) {
+                return new Promise(function (done) {
+                    var im = new Image();
+                    im.onload = im.onerror = function () { done(); };
+                    im.src = src;
+                });
+            }
+
+            press(current);
+            // The lazy screenshots below the hero have not loaded yet, so this swaps them before they are fetched.
+            if (current !== 'ios') { apply(current); }
+            seg.hidden = false;
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var platform = btn.dataset.platform;
+                    if (platform === current) { return; }
+                    current = platform;
+                    press(platform);
+                    try { sessionStorage.setItem('wren-shots', platform); } catch (e) {}
+                    // Load the new set first so every screenshot changes together. Both sets are the same size, so nothing moves.
+                    var mine = ++token;
+                    var seen = {};
+                    var waits = [];
+                    imgs.forEach(function (img) {
+                        var src = shots.src(img.dataset.shot, platform);
+                        if (!seen[src]) { seen[src] = true; waits.push(load(src)); }
+                    });
+                    var slow = new Promise(function (done) { setTimeout(done, 2500); });
+                    Promise.race([Promise.all(waits), slow]).then(function () {
+                        if (mine === token) { apply(platform); }
+                    });
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

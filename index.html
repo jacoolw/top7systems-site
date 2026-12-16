@@ -53,7 +53,7 @@
     {
       "@type": "ItemList",
       "name": "Apps by Top 7 Systems",
-      "numberOfItems": 16,
+      "numberOfItems": 17,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -494,6 +494,14 @@
   ]
 }
     </script>
+    <!-- Wren for iOS, at release (idAPP_STORE_ID): in ItemList entry 17 above (Wren), set "operatingSystem" to "iOS, Android"
+         and replace its "downloadUrl" with these two links, like Just So, with APP_STORE_ID replaced by the real id.
+         "numberOfItems" stays 17.
+            "downloadUrl": [
+              "https://apps.apple.com/app/idAPP_STORE_ID",
+              "https://play.google.com/store/apps/details?id=net.top7systems.speechtotext"
+            ]
+    -->
 </head>
 <body>
     <header class="site-header">
@@ -615,6 +623,30 @@
                             <a href="/robin/">Landing page</a>
                             <a href="/robin/support.html">Support</a>
                             <a href="/robin/privacy.html">Privacy</a>
+                        </nav>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <div class="icon"><img src="/wren/icon.png" alt="Wren icon" loading="lazy"></div>
+                        <div class="tags"><span class="tag tag--num">SOON</span><span class="tag">iOS</span></div>
+                    </div>
+                    <h3>Wren</h3>
+                    <p>Offline speech to text for iPhone and iPad. Record a meeting, a lecture or a note, or bring in a voice note or a video, and Wren turns it into text on the device, in 99 languages. Audio and transcripts stay on the device, and there is no account. Free for the first 15 minutes of every recording or file, with one optional purchase for the rest. No subscription, no adverts.</p>
+                    <div class="card-foot">
+                        <!-- App Store launch (idAPP_STORE_ID): not live on the App Store yet. When it is, replace the "Coming soon" note
+                             below with this button (APP_STORE_ID becomes the real id), change the SOON tag above to NEW, bump the
+                             hard-coded "Apps on iPhone & iPad" count in the hero and the fallback number in the "apps-count" span
+                             beside "Apps", and add iOS to Wren's structured data (see the comment after the JSON-LD in the head).
+                             The tab number the script shows follows by itself.
+                             <a href="https://apps.apple.com/app/idAPP_STORE_ID" target="_blank" rel="noopener" class="btn">App Store <span class="arrow">&nearr;</span></a> -->
+                        <span class="tag">Coming soon to the App Store</span>
+                        <nav class="raw-links" aria-label="Wren for iPhone and iPad pages">
+                            <a href="/wren/">Landing page</a>
+                            <a href="/wren/support">Support</a>
+                            <a href="/wren/privacy">Privacy</a>
+                            <a href="/wren/terms">Terms</a>
                         </nav>
                     </div>
                 </article>
