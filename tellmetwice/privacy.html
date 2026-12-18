@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tell Me Twice: Privacy Policy | Top 7 Systems</title>
+    <meta name="description" content="Privacy policy for the family reminder app by Top 7 Systems. Reminder words, photos and voice clips are encrypted on the carer's phone. No location, no tracking, no ads.">
+    <link rel="canonical" href="https://top7systems.net/tellmetwice/privacy">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/tellmetwice/doc.css">
+    <link rel="icon" href="/tellmetwice/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/tellmetwice/icon.png">
+</head>
+<body class="bb-doc">
+    <!--
+    Approved by Jaco on 19 December 2026, with fixes, and checked that day against the app (superapp/Bellbird) and
+    its server code (server/src). Keep it in step with:
+      1. App Privacy in App Store Connect and the privacy manifests (AppStore/ASC_ANSWERS.md, section 2).
+      2. What the server keeps and for how long (server/src/family.js housekeeping, server/src/directory.js).
+      3. The names in the app: Settings, Delete my account, Disconnect this device, That's fine, continue,
+         No, don't connect.
+    -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="logo">
+                    <div class="logo-icon"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#4338ca"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#logo-grad)"/><text x="16" y="21.5" text-anchor="middle" fill="white" font-family="Inter, sans-serif" font-weight="700" font-size="13">T7</text></svg></div>
+                    <span class="logo-text">Top 7 Systems</span>
+                </a>
+                <a href="mailto:support@top7systems.net" class="header-contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="doc">
+            <a href="/tellmetwice/" class="back-link">&larr; Back to Tell Me Twice</a>
+            <h1>Tell Me Twice: Privacy Policy</h1>
+            <p class="last-updated">Last updated: 19 December 2026</p>
+
+            <section>
+                <h2>Introduction</h2>
+                <p>Top 7 Systems ("we", "our", "us") makes Tell Me Twice ("the app"), an app for iPhone and iPad that lets family members and carers set reminders on the device of a person they help. The reminders show in large print and are spoken aloud. This policy explains what information the app handles, what reaches our server, and what never leaves your devices. The app is coming soon to the App Store, and this policy already covers it.</p>
+                <!-- App Store launch (id6849324030): once Apple approves the app, delete "The app is coming soon to the App Store, and this policy already covers it." and update the date. -->
+                <p>In this policy, a <strong>carer</strong> is anyone who uses the app to help someone, and the <strong>person being reminded</strong> is the person whose iPhone or iPad receives the reminders.</p>
+                <p>The short version: the words, names, photos and voice clips in reminders are encrypted on the carer's phone before they leave it, and our server can't read them. Our server sees random codes, when reminders are due, what happened at each one (for example, whether it was marked done), and when devices last checked in. We never ask for your email address. The app never collects location, never listens through the microphone except while a carer records a clip, shows no ads and doesn't track you. We never sell data.</p>
+            </section>
+
+            <section>
+                <h2>Accounts</h2>
+                <ul>
+                    <li><strong>Carers</strong> sign in with Apple. Apple gives us a random identifier for your account. The app asks Apple only for your name, and uses just your first name to fill in your profile, which is encrypted on your phone like the reminders. We never ask for or store your email address. Our server also keeps a sign-in token from Apple, so that when you delete your account, we can ask Apple to end Tell Me Twice's access to your Apple ID.</li>
+                    <li><strong>The person being reminded</strong> has no account and doesn't sign in. Their device is linked to the family with a single-use code and a random identifier.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>What Is Encrypted on the Carer's Phone</h2>
+                <p>What a carer types, photographs or records in the app is encrypted on the carer's phone before it is sent, with a key that belongs to the family. The key is made on the phone of the carer who starts the family, and it is kept on the family's own devices. When a device is connected, or another carer joins, the key is handed over sealed, so our server can't open it. This covers:</p>
+                <ul>
+                    <li>the words of each reminder and its details</li>
+                    <li>photos, and recorded voice clips and the words typed with them</li>
+                    <li>names and phone numbers, including what the person being reminded is called and how reminders address them</li>
+                    <li>the kind of reminder, such as Medicine or Bill, and the language and voice chosen</li>
+                </ul>
+                <p>Our server stores and passes on this information only in its encrypted form, and we can't read it. It is decrypted on the family's own devices.</p>
+            </section>
+
+            <section>
+                <h2>What Our Server Sees</h2>
+                <p>To deliver reminders and tell carers when one isn't marked done, our server keeps:</p>
+                <ul>
+                    <li>random identifiers for each family, carer, person, device and reminder, and the identifier Apple gives each carer's account</li>
+                    <li>each reminder's schedule (its times, days and time zone, but not its words), whether it rings like an alarm or comes as a notification, whether it is paused, and how long to wait before telling carers</li>
+                    <li>whether the person being reminded approves new reminders first, and whether they accepted or declined each one</li>
+                    <li>what happened at each reminder on the person's device, and when: shown, opened, heard, marked done, put off for 10 minutes or stopped; and when Help was tapped</li>
+                    <li>for each of the person's devices: its model, time zone and app version, whether alarms and notifications are allowed on it, how many reminder times it has set and when the next one is due, and when it last checked in</li>
+                    <li>push notification tokens, which Apple issues so that we can send notifications to a device</li>
+                    <li>for each carer, the sign-in token from Apple described under Accounts</li>
+                </ul>
+                <p>Our server never stores your IP address. To stop abuse, such as someone guessing codes, it keeps a scrambled form of the address, made with a secret key, deletes it within a day of its last use, and uses it for nothing else.</p>
+                <p>The server is a Cloudflare Workers service run by Cloudflare, Inc., which processes this information on our behalf and may store it in data centres outside your country, including in the United States.</p>
+            </section>
+
+            <section>
+                <h2>How Long We Keep It</h2>
+                <ul>
+                    <li>The record of what happened at each reminder (shown, opened, heard, done and so on) is kept for 90 days.</li>
+                    <li>When a reminder is deleted, its encrypted words are removed straight away, and its photos and clips within a few days. A note that it was deleted, without its words, is kept for 30 days so that every device can catch up.</li>
+                    <li>When a carer removes a person from the family, we delete that person's reminders, their devices' details and the record of what happened at their reminders.</li>
+                    <li>Other information is kept while your family uses the app.</li>
+                    <li>When a carer deletes their account, we delete the information that belongs only to them within 30 days, including the sign-in token from Apple, and we ask Apple to end Tell Me Twice's access to their Apple ID.</li>
+                    <li>When the last carer in a family deletes their account, we also delete the family's information, including the encrypted reminders, photos and clips. We keep only a random code for each of the family's devices, so that the device can be told it is no longer connected.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Notifications</h2>
+                <p>We use Apple Push Notification service for two things: to tell the person's device that its reminders have changed, so that it can fetch them, and to send carers their alerts, such as when a reminder isn't marked done or Help was tapped. What we pass to Apple is the device's push token, a short general message such as "Your reminders were updated", and random codes and times. The words of a reminder are never in a push. Names are filled in on your own device. The reminders themselves are set on the person's device and ring from there. Apple handles push notifications under its own privacy policy.</p>
+            </section>
+
+            <section>
+                <h2>What the App Never Does</h2>
+                <ul>
+                    <li>It never collects location. It keeps each person's time zone, so that reminders ring at the right local time.</li>
+                    <li>It never listens through the microphone. A carer's phone uses the microphone only while the carer records a voice clip, and the person's device never uses it.</li>
+                    <li>It never uses the camera except when a carer takes a photo for a reminder, or someone scans a code to connect a device or join a family. A carer can also choose a photo from their library, and the app gets only the photo they choose.</li>
+                    <li>It never reads contacts. The Help button calls the number a carer enters for it.</li>
+                    <li>It contains no advertising, analytics, crash reporting or tracking software, and no data brokers. We don't track you across other companies' apps or websites.</li>
+                    <li>We never sell or rent personal information.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>On the Devices</h2>
+                <ul>
+                    <li><strong>The person being reminded:</strong> reminders are stored on their device, so that they ring without internet. The spoken sound for each reminder is made on that device from the reminder's words. Like other apps' data, what the app keeps there can be part of the device's own iCloud or computer backup. The family's key is never restored onto a different device, so a new iPhone or iPad is connected again with a new code. The reminders then come again from our server, still encrypted.</li>
+                    <li><strong>Carers:</strong> the app keeps a copy of your family's reminders on your phone, and your choices. The family's key stays on your phone and isn't copied to a new one. On a new phone, another carer in your family can invite you again, or you can start a new family and connect the devices again.</li>
+                    <li><strong>Speech:</strong> the voice is made by iOS on the device. Reminder words are not sent to any speech or AI service.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Consent and Health Information</h2>
+                <p>Reminders can include health information, such as the name of a medicine or an appointment with a doctor. The law treats this information with extra care: in Australia it is sensitive information under the Privacy Act 1988, and in the United Kingdom it is special category data under the UK GDPR.</p>
+                <ul>
+                    <li>When a device is connected, it shows the person being reminded, and says aloud, who will set their reminders and that carers are told when a reminder isn't marked done. They tap <strong>That's fine, continue</strong> to go ahead, or <strong>No, don't connect</strong>, which disconnects the device straight away. They can tap <strong>Disconnect this device</strong> in the app's Settings at any time.</li>
+                    <li>Carers should add reminders only for someone who has agreed to them, or for whom they are entitled to decide, such as a parent or guardian, or an appointed decision-maker.</li>
+                    <li>We handle personal information, including any health information, in line with the Australian Privacy Principles. For users in the United Kingdom, we rely on the explicit consent given when the app is set up to process health information, and you can withdraw it at any time by disconnecting the device or deleting your account.</li>
+                    <li>Because reminder content is encrypted on the carer's phone, we can't read any health details in it.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Purchases</h2>
+                <p>The app is free for the person being reminded. Carers can try it free, and pay for a family plan through the App Store. Apple processes payments under its own terms, and we never receive payment details. Our server doesn't know whether a family has paid. The app checks the subscription with Apple on the subscriber's own device, and other carers get the plan's features by joining the family through the subscriber's invite.</p>
+            </section>
+
+            <section>
+                <h2>Children</h2>
+                <p>Carers must be 18 or older. The app can remind a child or young person only when a parent or guardian sets it up and agrees to it. We don't knowingly collect personal information directly from children.</p>
+            </section>
+
+            <section>
+                <h2>Your Choices and Rights</h2>
+                <ul>
+                    <li><strong>Delete your account:</strong> in the app, tap <strong>Settings</strong>, then <strong>Delete my account</strong>. This deletes your account and the information that belongs to it from our server, as described above, and we ask Apple to end Tell Me Twice's access to your Apple ID.</li>
+                    <li><strong>Unlink a device:</strong> a carer can disconnect a device, and so can the person being reminded, at any time. Deleting the app from a device removes the reminders, photos and clips it kept there, but it doesn't disconnect the device from the family, so disconnect it first.</li>
+                    <li><strong>Access and correction:</strong> you can ask us what personal information we hold about you, and ask us to correct it, by emailing us.</li>
+                    <li><strong>Complaints:</strong> email us first, and we'll reply within 30 days. If you're not satisfied, you can complain to the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au">oaic.gov.au</a>, or in the United Kingdom to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Changes to This Policy</h2>
+                <p>We may update this policy from time to time. Changes will be posted on this page with a new date. If a change affects how reminders or health information are handled, we'll tell carers in the app before it takes effect.</p>
+            </section>
+
+            <section>
+                <h2>Contact Us</h2>
+                <p>If you have questions about this policy, contact us at <a href="mailto:support@top7systems.net">support@top7systems.net</a>. Top 7 Systems is based in New South Wales, Australia.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-inner" style="column-gap: 24px">
+                <p>&copy; 2026 Top 7 Systems. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+                <a href="mailto:support@top7systems.net">support@top7systems.net</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

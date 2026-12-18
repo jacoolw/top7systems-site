@@ -1,0 +1,43 @@
+/* Support, privacy and terms for the family reminder app (/tellmetwice/): the site's document layout from
+   /style.css, made easier to read for people with low vision: 18 px text, darker greys (10:1 or better),
+   underlined links and a visible focus ring. */
+
+.bb-doc { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.bb-doc .doc { max-width: 780px; }
+.bb-doc .doc p,
+.bb-doc .doc ul,
+.bb-doc .doc ol { color: #2B3441; font-size: 1.125rem; line-height: 1.65; }
+.bb-doc .doc ol { padding-left: 26px; margin-bottom: 12px; }
+.bb-doc .doc ol li, .bb-doc .doc ul li { margin-bottom: 8px; }
+.bb-doc .doc li::marker { color: #0B5D2E; font-weight: 700; }
+.bb-doc .doc h1 { font-size: clamp(2rem, 4.6vw, 2.6rem); line-height: 1.15; }
+.bb-doc .doc h2 { font-size: 1.5rem; line-height: 1.25; margin-bottom: 14px; color: #0f172a; }
+.bb-doc .doc h3 { font-size: 1.1875rem; line-height: 1.35; color: #0f172a; }
+.bb-doc .doc strong { color: #0f172a; }
+.bb-doc .doc a { color: #0B5D2E; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
+.bb-doc .doc a:hover { color: #073F1F; text-decoration-thickness: 2.5px; }
+.bb-doc .back-link { font-size: 1.0625rem; font-weight: 600; text-decoration: none !important; }
+.bb-doc .last-updated { font-size: 1rem; color: #475569; }
+.bb-doc .lede { font-size: 1.25rem !important; color: #1F2937 !important; }
+.bb-doc .faq-item { background: #F7F8FA; }
+.bb-doc .faq-item p + p, .bb-doc .faq-item p + ul, .bb-doc .faq-item ul + p, .bb-doc .faq-item p + ol { margin-top: 10px; }
+.bb-doc .faq-item ul, .bb-doc .faq-item ol { margin-bottom: 0; }
+.bb-doc .path { display: inline; padding: 1px 7px; border-radius: 7px; background: #EEF2EE; box-shadow: inset 0 0 0 1px #D4DCD4; color: #0f172a; font-weight: 600; }
+.bb-doc .toc { margin: 0 0 36px; padding: 18px 22px; border-radius: 14px; background: #F3F7F2; }
+.bb-doc .toc p { margin: 0 0 6px; color: #0f172a; font-weight: 700; }
+.bb-doc .toc ul { margin: 0; padding-left: 22px; }
+.bb-doc .toc li { margin-bottom: 4px; font-size: 1.125rem; }
+.bb-doc .doc p, .bb-doc .doc li { overflow-wrap: anywhere; }
+.bb-doc .note { padding: 16px 20px; border-radius: 14px; background: #FFF6DB; }
+.bb-doc .note p:last-child { margin-bottom: 0; }
+.bb-doc .buttons-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 1.125rem; }
+.bb-doc .buttons-table th, .bb-doc .buttons-table td { padding: 12px 10px; border-top: 1px solid #E2E8F0; text-align: left; vertical-align: top; color: #2B3441; }
+.bb-doc .buttons-table th { width: 34%; color: #0f172a; font-weight: 700; text-transform: none; letter-spacing: 0; font-size: inherit; }
+.bb-doc footer p, .bb-doc footer a { font-size: 1rem; color: #475569; }
+.bb-doc footer a { text-decoration: underline; }
+.bb-doc :focus-visible { outline: 3px solid #0B5D2E; outline-offset: 3px; border-radius: 4px; }
+.bb-doc .header-contact { font-size: 1rem; color: #334155; }
+@media (max-width: 560px) {
+    .bb-doc .buttons-table th, .bb-doc .buttons-table td { display: block; width: auto; padding: 4px 0; border: 0; }
+    .bb-doc .buttons-table tr { display: block; padding: 10px 0; border-top: 1px solid #E2E8F0; }
+}

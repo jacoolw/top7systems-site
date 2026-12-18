@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Reminders: A Large-Print Guide to Print | Top 7 Systems</title>
+    <meta name="description" content="A one-page, large-print guide for the person receiving reminders: what the sound means and what each button does. Print it and keep it by the phone.">
+    <link rel="canonical" href="https://top7systems.net/tellmetwice/guide">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/tellmetwice/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/tellmetwice/icon.png">
+    <!-- CHECK at launch: the button names here must match the app exactly (Done, Hear it again, Remind me in 10 minutes,
+         Back to today's list, Help: call ..., Open). Checked against the app on 18 Dec 2026. -->
+    <style>
+        /* One page, very large print. On screen: about 28 px text. Printed on A4 or Letter: 24 pt text, 42 pt heading.
+           Black on white throughout (21:1); Done is white on #006400, as in the app. */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { margin: 0; background: #F2F0E7; color: #111111; font: 400 1.75rem/1.35 "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif; }
+        a { color: #0B5D2E; text-decoration: underline; text-underline-offset: .15em; }
+        :focus-visible { outline: 3px solid #0B5D2E; outline-offset: 3px; border-radius: 6px; }
+        .bar { max-width: 940px; margin: 0 auto; padding: 18px 20px 0; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; font-size: 1.125rem; }
+        .bar p { margin: 0; max-width: 34em; color: #333333; }
+        .print { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #0B5D2E; color: #FFFFFF; font: 700 1.125rem/1 inherit; font-family: inherit; cursor: pointer; }
+        .print:hover { background: #073F1F; }
+        .print svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .sheet { max-width: 940px; margin: 18px auto 48px; padding: clamp(22px, 5vw, 56px); background: #FFFFFF; border-radius: 10px; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 12px 32px rgba(0, 0, 0, .08); }
+        .head { display: flex; align-items: center; gap: 22px; }
+        .head img { width: 84px; height: 84px; flex: none; }
+        h1 { margin: 0; font-size: 2.8rem; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; }
+        .sound { margin: 22px 0 6px; font-size: 1.95rem; font-weight: 700; }
+        .then { margin: 0 0 18px; }
+        .btns { list-style: none; margin: 0; padding: 0; }
+        .btns li { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: center; padding: 14px 0; border-top: 2px solid #D8D8D8; }
+        .btns li:last-child { border-bottom: 2px solid #D8D8D8; }
+        .b { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 84px; padding: 8px 14px; border: 3px solid #111111; border-radius: 16px; font-weight: 800; font-size: 1.75rem; text-align: center; line-height: 1.1; }
+        .b svg { width: 38px; height: 38px; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+        .b--done { background: #006400; border-color: #006400; color: #FFFFFF; font-size: 2.1rem; }
+        .what b { font-weight: 800; }
+        .fill { display: inline-block; min-width: 9em; border-bottom: 3px solid #111111; }
+        .fill--short { min-width: 7em; }
+        .lock { margin: 20px 0 0; }
+        .family { margin: 12px 0 0; font-size: 1.45rem; }
+        .back { display: block; max-width: 940px; margin: 0 auto 40px; padding: 0 20px; font-size: 1.125rem; }
+        @media (max-width: 720px) {
+            body { font-size: 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            .head img { width: 64px; height: 64px; }
+            .sound { font-size: 1.6rem; }
+            .btns li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+            .b { min-height: 72px; font-size: 1.5rem; }
+            .b--done { font-size: 1.8rem; }
+        }
+
+        @page { margin: 12mm 14mm; }
+        @media print {
+            body { background: #FFFFFF; font-size: 24pt; line-height: 1.26; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .bar, .back { display: none; }
+            .sheet { max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+            .head { gap: 6mm; }
+            .head img { width: 22mm; height: 22mm; }
+            h1 { font-size: 42pt; }
+            .sound { margin: 5mm 0 1.5mm; font-size: 28pt; }
+            .then { margin: 0 0 3mm; }
+            .btns li { grid-template-columns: 78mm minmax(0, 1fr); gap: 6mm; padding: 2.8mm 0; break-inside: avoid; }
+            .b { min-height: 19mm; font-size: 24pt; border-width: 2.5pt; border-radius: 4mm; }
+            .b svg { width: 10mm; height: 10mm; }
+            .b--done { font-size: 29pt; }
+            .lock { margin: 5mm 0 0; }
+            .family { margin: 2.5mm 0 0; font-size: 20pt; }
+            a { color: #111111; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bar">
+        <p>Print this page and keep it by the phone or iPad. It fits on one sheet of A4 or Letter paper.</p>
+        <button type="button" class="print" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>Print this guide</button>
+    </div>
+
+    <main class="sheet">
+        <div class="head">
+            <img src="/tellmetwice/icon.svg" alt="The app's picture: a white speech bubble with a bell, on a green square." width="84" height="84">
+            <h1>Your reminders</h1>
+        </div>
+
+        <p class="sound">A tone, then your name: it's a reminder.</p>
+        <p class="then">Look at the screen. It says what to do, with a picture. You hear it twice.</p>
+
+        <ul class="btns">
+            <li>
+                <span class="b b--done"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Done</span>
+                <span class="what">Tap <b>Done</b> when you have done it.</span>
+            </li>
+            <li>
+                <span class="b">Hear it again</span>
+                <span class="what">Tap to hear it again.</span>
+            </li>
+            <li>
+                <span class="b">Remind me in 10 minutes</span>
+                <span class="what">Can't do it yet? Tap, and it comes back in 10 minutes.</span>
+            </li>
+            <li>
+                <span class="b"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.6l1.5 4.2-1.9 1.3a11.5 11.5 0 0 0 6.2 6.2l1.3-1.9 4.2 1.5v2.6a2.1 2.1 0 0 1-2.3 2.1A16.4 16.4 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg>Help</span>
+                <span class="what">On your list, tap <b>Help</b> to phone <span class="fill" aria-label="name, to fill in by hand"></span><br>on <span class="fill fill--short" aria-label="phone number, to fill in by hand"></span></span>
+            </li>
+        </ul>
+
+        <p class="lock"><b>Screen locked?</b> Tap the big green <b>Open</b> button. Then tap <b>Done</b> when you have done it.</p>
+        <p class="family">Your family can see if you tapped Done. They can't see where you are or hear you.</p>
+    </main>
+
+    <a class="back" href="/tellmetwice/">&larr; Back to the app's page</a>
+</body>
+</html>
