@@ -1,0 +1,83 @@
+/* The step-by-step set-up page (/tellmetwice/setup), on top of /style.css and doc.css.
+   Written for people who don't use apps much: one action per step, a big number, the action in large bold
+   words, one or two plain sentences, and a real picture with a yellow ring around the button to tap. */
+
+.setup .doc { max-width: 980px; }
+.setup .lede { max-width: 40em; }
+
+.setup .before { margin: 0 0 28px; padding: 22px 24px; border-radius: 16px; background: #F3F7F2; }
+.setup .before h2 { margin: 0 0 10px; font-size: 1.375rem; }
+.setup .before ul { margin: 0; padding-left: 24px; }
+.setup .before li { margin-bottom: 8px; }
+.setup .before li:last-child { margin-bottom: 0; }
+.setup .before .tip { margin: 12px 0 0; }
+
+.setup .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 44px; padding: 0; list-style: none; }
+.setup .jump li { margin: 0; }
+.setup .jump a { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 18px; border-radius: 999px; background: #FFFFFF; box-shadow: inset 0 0 0 2px #0B5D2E; color: #0B5D2E; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
+.setup .jump a:hover { background: #EAF3EC; }
+.setup .jump b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #0B5D2E; color: #FFFFFF; font-size: .9375rem; }
+
+.setup .part { margin: 0 0 56px; scroll-margin-top: 16px; }
+.setup .part-head { display: flex; align-items: center; gap: 16px; margin: 0 0 6px; padding-top: 28px; border-top: 3px solid #0B5D2E; }
+.setup .part-head .tag { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: #0B5D2E; color: #FFFFFF; font-size: 2rem; font-weight: 800; }
+.setup .part-head h2 { margin: 0; font-size: clamp(1.625rem, 3.6vw, 2.125rem); line-height: 1.15; }
+.setup .part-head h2 small { display: block; margin-bottom: 2px; color: #0B5D2E; font-size: .95rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.setup .part-intro { margin: 10px 0 18px; }
+
+.setup ol.steps { margin: 0; padding: 0; list-style: none; }
+.setup .step { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px 22px; align-items: start; margin: 0; padding: 26px 0; border-top: 1px solid #DCE3DC; }
+.setup .step:first-child { border-top: 0; }
+.setup .step .n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #0B5D2E; color: #FFFFFF; font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.setup .step h3 { margin: 8px 0 10px; font-size: clamp(1.375rem, 2.8vw, 1.625rem); line-height: 1.25; color: #0f172a; }
+.setup .step h3 b { color: #0B5D2E; }
+.setup .step p { margin: 0 0 10px; }
+.setup .step p:last-child { margin-bottom: 0; }
+.setup .step .small { font-size: 1.0625rem; color: #3A4452; }
+
+.setup .shots { display: flex; gap: 16px; align-items: flex-start; }
+.setup .shot { margin: 0; }
+.setup .shot a { display: block; text-decoration: none !important; }
+.setup .shot img { display: block; width: 260px; max-width: 100%; height: auto; border: 7px solid #1D1D1F; border-radius: 34px; background: #1D1D1F; box-shadow: 0 10px 28px rgba(15, 23, 42, .16); }
+.setup .shots--two .shot img { width: 210px; border-radius: 28px; border-width: 6px; }
+.setup .shot--section img { border-radius: 22px; }
+.setup .shot--icon img { width: 150px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.setup .shot figcaption { max-width: 260px; margin-top: 8px; color: #3A4452; font-size: 1rem; line-height: 1.4; }
+.setup .shots--two .shot figcaption { max-width: 210px; }
+
+.setup .say { display: inline; padding: 1px 8px; border-radius: 8px; background: #EAF3EC; box-shadow: inset 0 0 0 1px #C9DCCD; color: #0f172a; font-weight: 700; white-space: nowrap; }
+.setup .ring-key { display: inline-block; width: 1.05em; height: .8em; margin: 0 .15em -.05em; border: .16em solid #FFCC00; border-radius: .4em; box-shadow: 0 0 0 .08em #111111, inset 0 0 0 .06em #111111; }
+
+.setup .switch { display: flex; align-items: center; gap: 14px; margin: 8px 0 0; padding: 16px 20px; border-radius: 14px; background: #FFF6DB; color: #0f172a; font-size: 1.1875rem; font-weight: 700; }
+.setup .switch svg { flex: none; width: 34px; height: 34px; fill: none; stroke: #0f172a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.setup .print-guide { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 26px 0 0; padding: 20px 24px; border-radius: 16px; background: #F3F7F2; }
+.setup .print-guide p { flex: 1 1 18em; margin: 0; }
+.setup .btn-green { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 24px; border-radius: 999px; background: #0B5D2E; color: #FFFFFF !important; font-size: 1.0625rem; font-weight: 700; text-decoration: none !important; }
+.setup .btn-green:hover { background: #073F1F; }
+
+.setup .problems .faq-item { padding: 18px 22px; border-radius: 14px; margin-bottom: 14px; }
+.setup .problems h3 { margin: 0 0 8px; font-size: 1.25rem; }
+.setup .problems ol { margin-bottom: 0; }
+
+@media (max-width: 760px) {
+    .setup .step { grid-template-columns: 46px minmax(0, 1fr); gap: 6px 14px; }
+    .setup .step .n { width: 44px; height: 44px; font-size: 1.3rem; }
+    .setup .step h3 { margin-top: 4px; }
+    .setup .shots { grid-column: 1 / -1; justify-content: center; margin-top: 10px; }
+    .setup .shot img { width: min(74vw, 290px); }
+    .setup .shots--two { gap: 10px; }
+    .setup .shots--two .shot img { width: min(42vw, 200px); border-radius: 22px; border-width: 5px; }
+    .setup .shot figcaption, .setup .shots--two .shot figcaption { max-width: none; }
+    .setup .part-head .tag { width: 52px; height: 52px; font-size: 1.6rem; border-radius: 15px; }
+}
+
+@media print {
+    .setup header, .setup footer, .setup .jump, .setup .back-link, .setup .print-guide .btn-green { display: none; }
+    .setup .step { break-inside: avoid; padding: 12px 0; }
+    .setup .shot img { width: 46mm; border-width: 1.2mm; border-radius: 6mm; box-shadow: none; }
+    .setup .shots--two .shot img { width: 40mm; }
+    .setup .part { break-before: page; }
+    .setup .part:first-of-type { break-before: auto; }
+    .setup .doc a { color: #111111; }
+}
