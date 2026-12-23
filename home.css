@@ -416,7 +416,9 @@ img { max-width: 100%; display: block; }
 .card--web .card-copy p { max-width: 62ch; }
 .card--web .card-action {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
+    gap: 10px;
 }
 .card--web .card-action .btn { font-size: 0.8rem; padding: 16px 20px; }
 
@@ -492,6 +494,7 @@ img { max-width: 100%; display: block; }
     .grid { grid-template-columns: repeat(3, 1fr); }
     .grid > .card.card--web { grid-column: 1 / -1; }
     .card--web .card-body { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+    .card--web .card-action { min-width: 240px; justify-content: flex-end; }
 
     /* Featured (wide) cards: big icon left, copy right, tags pinned top-right */
     .grid > .card.card--wide {
