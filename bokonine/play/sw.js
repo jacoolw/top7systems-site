@@ -1,5 +1,5 @@
 // Keeps the browser version playable without a connection. vite.config.ts fills in the name of this build and the list of its files.
-const NAME = 'boko-580b2692cc', FILES = ["./","a/index-CfeVJXOX.js","a/index-L5gnOm9I.css","icon-192.png","app.webmanifest"];
+const NAME = 'boko-54eda360ef', FILES = ["./","a/Stage-D0iDvBTf.js","a/album-worker-yaRBGP4z.js","a/body-Ck7ruYB2.js","a/director-J6V3wC7U.js","a/face-worker-BFYLiy0r.js","a/index-Df-nhORY.css","a/index-Do1qViL3.js","a/ja-CMH9hKsz.js","a/moves-DUwS4q5t.js","a/parser-CImXnlf8.js","a/studio-BrojWVVH.js","a/studio-worker-cxI39Yro.js","a/think-worker-DGNRrFjp.js","a/thinker-CPqPHyPM.js","a/three.core-BNzcu4my.js","a/three.module-YtvW2CY4.js","a/traits-Dk4op4jR.js","icon-192.png","app.webmanifest"];
 /** Renews the kept page only once every file it names is kept too, so the two always fit together. */
 async function keep(r) {
   const c = await caches.open(NAME), page = await r.text(), need = [];
