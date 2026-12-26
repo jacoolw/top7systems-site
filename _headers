@@ -29,3 +29,20 @@
 
 /bokonine/play/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+# Forty Fridays: no-transform keeps Cloudflare from adding its statistics script to these pages.
+# One rule per page, written without .html. It also switches compression off, so never use /fortyfridays/* with it.
+/fortyfridays/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/fortyfridays/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/fortyfridays/support
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/fortyfridays/legal
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/fortyfridays/play/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

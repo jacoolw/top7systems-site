@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://top7systems.net/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://top7systems.net/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://top7systems.net/ascent/</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://top7systems.net/ascent/support</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://top7systems.net/ascent/privacy</loc><lastmod>2026-10-29</lastmod></url>
@@ -173,4 +173,8 @@
   <url><loc>https://top7systems.net/bokonine/en/privacy</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://top7systems.net/bokonine/en/support</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://top7systems.net/bokonine/en/legal</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://top7systems.net/fortyfridays/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://top7systems.net/fortyfridays/privacy</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://top7systems.net/fortyfridays/support</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://top7systems.net/fortyfridays/legal</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

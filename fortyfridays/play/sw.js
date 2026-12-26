@@ -1,0 +1,18 @@
+// Keeps the browser version playable without a connection. vite.config.ts fills in the name of this build and the list of its files. Another game lives on the same website: only our own caches are touched.
+// Each helper keeps exactly the page that fits its files, and never a page or a file of another build: whoever lost his connection in the middle of an update plays on with the old one.
+const NAME = 'fb-a3bd3ad57f', FILES = ["./","a/Stage-CPG4snZP.js","a/Wall--yrYcLT3.js","a/album-worker-Btj50o7v.js","a/archivo-BhUKwxt4.woff2","a/ask-worker-6TfgCD6v.js","a/band-CCc5ldZ7.js","a/begin-By74NYcJ.css","a/begin-C8-sn2vf.js","a/block-DeIihU_q.js","a/body-DvW4MwEt.js","a/book-BwBBZpSo.css","a/book-JGs1yXcP.js","a/bus-Ddw3Ctkw.js","a/cap-KI544iQ6.js","a/daily-BTU4Fa7k.js","a/daily-ZHOTpVwL.css","a/day-worker-C99_SDvA.js","a/deep-BqFaojd-.css","a/deep-DWAplelk.js","a/eve-worker-NMfJP_M2.js","a/face-worker-rKqfMVxr.js","a/flat-worker-CCnbypCQ.js","a/game-BzEnK1-z.js","a/hands-TBKOtbNO.js","a/helmet-DVPL1gTS.js","a/index-BYWw18T7.js","a/index-Dplnn6Bz.css","a/inside-DWnkdJkD.js","a/inside-Di1r_FxV.css","a/jersey-back-Cha5KEAv.woff2","a/jersey-fill-qSF5cxz8.woff2","a/jersey-rim-DRv5g4wH.woff2","a/kalam-bold-CDGyFMzE.woff2","a/leap-BNprbyFg.js","a/links-BGhJVtLV.js","a/noise-DjVPPsPT.js","a/own-CwzSCrLV.js","a/passer-CoDJA-OY.js","a/place-signs-Dv-jNQa4.js","a/punt-CIsbBu2T.js","a/rite-cast-DQXGqUYT.js","a/rite-deep-CCrs33yh.js","a/rites-Cw0g2tf5.js","a/runner-CC9OrQGh.js","a/shelf-DPVXT_wO.css","a/shelf-Dd8BOQH-.js","a/stand-Btgrh-JG.js","a/stock-B1oJiZfo.js","a/studio-BgkKRzis.js","a/studio-worker-Qmc9pvIE.js","a/table-CncsIUDW.js","a/table-DLmUkDci.css","a/think-worker-DlINxh0t.js","a/tower-BYy6KF5J.js","a/varsity-back-CV7WxFNm.woff2","a/varsity-fill-BmBPPJ9R.woff2","a/varsity-rim-CyJqa3QF.woff2","a/wardrobe-BU-KrOS2.js","a/weather-DsovlTt9.js","a/words-Bp9R3SI4.js","a/year-CUA_9UD0.js","app.webmanifest","icon-192.png"], HOME = new URL('./', location).pathname;
+self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: f === './' ? 'reload' : 'default' })))).then(() => self.skipWaiting())));
+// The build before this one stays, too: a page of it may still be open and fetch the rest of its files.
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('fb-') && k !== NAME).slice(0, -1).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.includes('/count/')) return;
+  // The page itself: the newest one when the connection answers within four seconds, else the kept one. The same when the server answers that it is broken or knows no such page.
+  if (e.request.mode === 'navigate' && u.pathname === HOME) {
+    const net = fetch(e.request), kept = () => caches.open(NAME).then(c => c.match('./')); net.catch(() => { /* no connection: the kept page */ });
+    e.respondWith(Promise.race([net, new Promise(r => setTimeout(r, 4000))]).then(r => (r && (r.ok || r.type === 'opaqueredirect') ? r : kept().then(k => k || r || net)), () => kept().then(k => k || Response.error())));
+    return;
+  }
+  // Everything else carries its version in its name, so the kept copy is always right. Our own build is asked first, then the one before.
+  e.respondWith(caches.open(NAME).then(c => c.match(e.request)).then(hit => hit || caches.match(e.request)).then(hit => hit || fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(NAME).then(c => c.put(e.request, k)); } return r; })));
+});
