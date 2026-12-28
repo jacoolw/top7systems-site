@@ -1,5 +1,5 @@
 // Keeps the browser version playable without a connection. vite.config.ts fills in the name of this build and the list of its files.
-const NAME = 'boko-b799c0f90a', FILES = ["./","a/Stage-DfD6xviI.js","a/album-worker-D_MDvzYm.js","a/body-mJ0B6s0h.js","a/director-DHc2VMw-.js","a/face-worker-7XaTKcis.js","a/group-8SQS6KBy.js","a/index-B0nzv_sA.js","a/index-DzhR6oKg.css","a/ja-CMH9hKsz.js","a/moves-L_qoQe_i.js","a/parser-CImXnlf8.js","a/studio-BvI2ztud.js","a/studio-worker-Cvak8Skz.js","a/takes-CTgB6vbX.js","a/think-worker-OCKWbG_w.js","a/thinker-1qygt2y1.js","a/three.core-BNzcu4my.js","a/three.module-YtvW2CY4.js","a/traits-Dk4op4jR.js","icon-192.png","app.webmanifest"];
+const NAME = 'boko-48888c3d91', FILES = ["./","a/Stage-CHZ2aEwx.js","a/album-worker-D_MDvzYm.js","a/body-FuuqPfG9.js","a/director-DtFJ3vcG.js","a/face-worker-7XaTKcis.js","a/group-CsG30Q5M.js","a/index-Du846XMk.js","a/index-uWUVUhbe.css","a/ja-CMH9hKsz.js","a/moves-DtCbG52H.js","a/parser-CImXnlf8.js","a/studio-CZq5glef.js","a/studio-worker-Cvak8Skz.js","a/takes-CTgB6vbX.js","a/think-worker-OCKWbG_w.js","a/thinker-Bur99rYz.js","a/three.core-BNzcu4my.js","a/three.module-YtvW2CY4.js","a/traits-Dk4op4jR.js","icon-192.png","app.webmanifest"];
 /** Renews the kept page only once every file it names is kept too, so the two always fit together. */
 async function keep(r) {
   const c = await caches.open(NAME), page = await r.text(), need = [];
@@ -11,6 +11,8 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promi
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.includes('/count/')) return;
+  // The films of the instruction page come in pieces, and a piece cannot be kept. Without a connection their still pictures stand there.
+  if (u.pathname.endsWith('.mp4')) return;
   // The page itself: the newest one when the connection answers within four seconds, else the kept one.
   if (e.request.mode === 'navigate') {
     const net = fetch(e.request), kept = () => caches.match('./');
